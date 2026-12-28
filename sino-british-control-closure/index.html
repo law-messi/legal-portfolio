@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中英人寿｜制度监督与整改闭环</title>
+  <style>
+    :root {
+      --ink: #20252d;
+      --muted: #747d87;
+      --line: #e2e5e8;
+      --paper: #f5f4f0;
+      --surface: #fffefa;
+      --charcoal: #222a32;
+      --charcoal-2: #303a44;
+      --blue: #315b78;
+      --blue-soft: #eaf1f5;
+      --gold: #a66a22;
+      --gold-soft: #fff4df;
+      --red: #a74749;
+      --red-soft: #fff0ef;
+      --green: #3d7562;
+      --green-soft: #eaf5ef;
+      --shadow: 0 15px 38px rgba(32, 37, 45, .08);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.55; }
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+    .app { min-height: 100vh; display: flex; }
+    .rail { width: 242px; padding: 26px 16px; background: var(--charcoal); color: #dce2e7; display: flex; flex-direction: column; gap: 27px; }
+    .brand { padding: 0 10px; display: flex; align-items: center; gap: 11px; }
+    .mark { width: 35px; height: 35px; border: 1px solid #76828d; border-radius: 50%; display: grid; place-items: center; color: #fff4df; font-size: 11px; font-weight: 700; }
+    .brand strong { color: #fff; display: block; font-size: 14px; letter-spacing: .04em; }
+    .brand span { display: block; color: #a9b3bb; font-size: 11px; margin-top: 2px; }
+    .label { padding: 0 11px; color: #84909a; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+    .nav { display: grid; gap: 4px; }
+    .nav button { border: 0; background: transparent; color: #b3bdc5; border-radius: 8px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; text-align: left; font-size: 13px; }
+    .nav button:hover, .nav button.active { background: #34414d; color: #fff; }
+    .nav button.active { box-shadow: inset 3px 0 0 #d7a058; }
+    .nav i { width: 20px; height: 20px; border: 1px solid #687681; border-radius: 6px; display: grid; place-items: center; color: #a9b5bf; font-style: normal; font-size: 10px; }
+    .nav button.active i { background: #f4d39e; border-color: #f4d39e; color: var(--charcoal); }
+    .boundary { margin-top: auto; padding: 17px 10px 0; border-top: 1px solid #3c4650; }
+    .boundary h3 { margin: 0 0 9px; color: #fff; font-size: 12px; }
+    .boundary p, .boundary li { color: #a6b0b7; font-size: 11px; line-height: 1.65; }
+    .boundary p { margin: 0 0 8px; }
+    .boundary ul { margin: 0; padding-left: 16px; }
+    .main { min-width: 0; flex: 1; }
+    .topbar { height: 65px; padding: 0 35px; background: rgba(255,254,250,.92); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 15px; position: sticky; top: 0; z-index: 5; backdrop-filter: blur(12px); }
+    .crumb { color: var(--muted); font-size: 12px; }
+    .crumb strong { color: var(--ink); font-weight: 600; }
+    .top-right { display: flex; align-items: center; gap: 10px; }
+    .env { padding: 5px 10px; border: 1px solid #e8cf9e; background: #fff8eb; color: var(--gold); border-radius: 999px; font-size: 11px; }
+    .author { color: var(--muted); font-size: 12px; }
+    .content { max-width: 1260px; margin: 0 auto; padding: 35px; }
+    .view { display: none; animation: rise .22s ease; }
+    .view.active { display: block; }
+    @keyframes rise { from { opacity: .2; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .eyebrow { color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 710px; margin: 14px 0 16px; color: #fff; font-size: clamp(29px, 4vw, 48px); letter-spacing: -.05em; line-height: 1.12; font-weight: 650; }
+    h2 { margin-bottom: 8px; font-size: 24px; letter-spacing: -.03em; font-weight: 650; }
+    h3 { margin-bottom: 6px; font-size: 15px; font-weight: 650; }
+    .lead { max-width: 710px; color: var(--muted); font-size: 15px; line-height: 1.8; }
+    .hero { overflow: hidden; background: var(--charcoal); border-radius: 16px; box-shadow: var(--shadow); }
+    .hero-main { min-height: 330px; padding: 48px 46px 42px; position: relative; }
+    .hero-main::before, .hero-main::after { content: ""; position: absolute; border: 1px solid rgba(255,244,223,.2); border-radius: 50%; pointer-events: none; }
+    .hero-main::before { width: 340px; height: 340px; right: 4%; top: -170px; }
+    .hero-main::after { width: 215px; height: 215px; right: 10%; top: -107px; border-color: rgba(215,160,88,.35); }
+    .hero-main p { position: relative; z-index: 1; max-width: 670px; color: #bac3ca; }
+    .hero-meta { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 9px 18px; margin-top: 25px; color: #c8d0d5; font-size: 12px; }
+    .hero-meta span { display: inline-flex; gap: 7px; align-items: center; }
+    .tick { width: 6px; height: 6px; background: #d7a058; border-radius: 50%; }
+    .hero-foot { display: flex; justify-content: space-between; gap: 15px; padding: 16px 46px; color: #aeb8bf; border-top: 1px solid #3f4953; font-size: 11px; }
+    .hero-foot strong { color: #fff; font-weight: 600; }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0 28px; }
+    .metric { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 17px 18px; }
+    .metric strong { display: block; color: var(--charcoal); font-size: 26px; letter-spacing: -.04em; }
+    .metric span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin: 37px 0 15px; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 12px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 22px; }
+    .panel p { color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .panel.blue { background: var(--blue-soft); border-color: #d2e1ea; }
+    .panel.gold { background: var(--gold-soft); border-color: #f0dfbd; }
+    .panel.green { background: var(--green-soft); border-color: #cfe7d9; }
+    .grid-2 { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(290px,.92fr); gap: 15px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 13px; }
+    .process { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; }
+    .process-step { position: relative; padding: 0 15px 0 0; margin-right: 14px; border-right: 1px solid var(--line); }
+    .process-step:last-child { border-right: 0; margin-right: 0; }
+    .process-step .num { display: inline-grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: var(--gold-soft); color: var(--gold); font-size: 10px; font-weight: 700; }
+    .process-step strong { display: block; margin-top: 10px; font-size: 13px; }
+    .process-step span { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .quote { margin: 0; color: var(--charcoal); font-size: 16px; line-height: 1.75; font-weight: 600; }
+    .quote small { display: block; margin-top: 13px; color: var(--muted); font-size: 11px; font-weight: 400; }
+    .result-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+    .result-card { min-height: 164px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+    .result-card .tag { color: var(--red); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .result-card h3 { margin: 8px 0 5px; font-size: 14px; }
+    .result-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .verification { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 13px; padding: 13px 15px; background: var(--charcoal); border-radius: 10px; color: #c4ccd2; font-size: 12px; }
+    .verification strong { color: #fff; font-size: 15px; }
+    .verification b { color: #f4d39e; font-weight: 600; }
+    .swot-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
+    .swot { padding: 14px; border: 1px solid var(--line); border-top: 3px solid var(--blue); border-radius: 10px; background: var(--surface); }
+    .swot:nth-child(2) { border-top-color: var(--gold); }
+    .swot:nth-child(3) { border-top-color: var(--green); }
+    .swot:nth-child(4) { border-top-color: var(--red); }
+    .swot b { display: block; font-size: 12px; }
+    .swot p { margin: 7px 0 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .fit-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
+    .fit-card { padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    .fit-card .tag { color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .fit-card h3 { margin: 8px 0 5px; font-size: 13px; }
+    .fit-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .source-note { margin-top: 14px; color: var(--muted); font-size: 10px; line-height: 1.65; }
+    .source-note a { color: var(--blue); text-decoration: none; border-bottom: 1px solid #b6cbd8; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 23px 0 14px; }
+    .hint { color: var(--muted); font-size: 12px; }
+    .btn { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); padding: 8px 12px; font-size: 12px; }
+    .btn:hover { border-color: #aeb7be; }
+    .btn.primary { background: var(--charcoal); border-color: var(--charcoal); color: #fff; }
+    .btn.gold { background: var(--gold); border-color: var(--gold); color: #fff; }
+    select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 12px; }
+    .board { display: grid; grid-template-columns: minmax(270px,.75fr) minmax(0,1.25fr); gap: 14px; align-items: start; }
+    .list { overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; }
+    .list-head { padding: 14px 17px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .list-item { width: 100%; padding: 15px 17px; background: var(--surface); border: 0; border-bottom: 1px solid var(--line); text-align: left; color: var(--ink); }
+    .list-item:last-child { border-bottom: 0; }
+    .list-item:hover, .list-item.selected { background: #fff9ef; }
+    .list-item.selected { box-shadow: inset 3px 0 0 var(--gold); }
+    .list-item strong { display: block; font-size: 13px; }
+    .list-item span { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; }
+    .status { display: inline-flex; padding: 3px 7px; border-radius: 999px; font-size: 10px; line-height: 1.2; }
+    .status.good { color: var(--green); background: var(--green-soft); }
+    .status.warn { color: var(--gold); background: var(--gold-soft); }
+    .status.bad { color: var(--red); background: var(--red-soft); }
+    .detail-head { display: flex; justify-content: space-between; align-items: start; gap: 15px; margin-bottom: 16px; }
+    .detail-head h2 { margin: 0; font-size: 21px; }
+    .detail-head p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .five { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 7px; margin: 18px 0; }
+    .five-item { min-height: 90px; padding: 11px 9px; border: 1px solid var(--line); border-radius: 9px; background: #fcfcfa; }
+    .five-item .n { color: var(--gold); font-size: 10px; font-weight: 700; }
+    .five-item strong { display: block; margin-top: 5px; font-size: 11px; line-height: 1.3; }
+    .five-item span { display: block; margin-top: 7px; color: var(--muted); font-size: 10px; }
+    .opinion { padding: 13px 14px; border-left: 3px solid var(--gold); background: #fffaf0; color: var(--ink); font-size: 12px; line-height: 1.7; }
+    .opinion b { color: var(--gold); }
+    .matrix { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .matrix th, .matrix td { padding: 11px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .matrix th { color: var(--muted); font-size: 11px; font-weight: 500; }
+    .matrix td strong { font-weight: 600; }
+    .matrix td small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .kri-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; }
+    .kri { padding: 16px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); cursor: pointer; }
+    .kri:hover, .kri.selected { background: #fffaf0; border-color: #e2c48d; }
+    .kri-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .kri code { color: var(--blue); font-size: 10px; }
+    .kri strong { display: block; margin-top: 7px; font-size: 13px; }
+    .kri p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+    .kri-layout { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(260px,.8fr); gap: 14px; align-items: start; }
+    .sticky { position: sticky; top: 83px; }
+    .key { padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .key:last-child { border-bottom: 0; }
+    .key span { display: block; color: var(--muted); font-size: 11px; }
+    .key strong { display: block; margin-top: 3px; font-size: 13px; }
+    .closure-layout { display: grid; grid-template-columns: minmax(280px,.82fr) minmax(0,1.18fr); gap: 14px; align-items: start; }
+    .case-list { display: grid; gap: 9px; }
+    .case { padding: 15px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); cursor: pointer; }
+    .case:hover, .case.selected { background: #fffaf0; border-color: #e2c48d; }
+    .case-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .case strong { font-size: 13px; }
+    .case p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+    .case-detail { min-width: 0; }
+    .gate { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin: 18px 0; }
+    .evidence { padding: 14px; border: 1px solid var(--line); border-radius: 10px; }
+    .evidence.complete { border-color: #b8dbc4; background: var(--green-soft); }
+    .evidence.missing { border-color: #efc5c1; background: var(--red-soft); }
+    .evidence b { display: block; font-size: 12px; }
+    .evidence span { display: block; margin-top: 6px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .timeline { display: grid; gap: 0; margin: 17px 0; }
+    .event { display: grid; grid-template-columns: 105px 17px 1fr; gap: 10px; align-items: start; min-height: 52px; }
+    .event time { color: var(--muted); font-size: 11px; text-align: right; }
+    .event .line { position: relative; height: 100%; }
+    .event .line::before { content: ""; position: absolute; left: 5px; top: 3px; width: 7px; height: 7px; background: var(--gold); border-radius: 50%; z-index: 1; }
+    .event .line::after { content: ""; position: absolute; left: 8px; top: 10px; bottom: -4px; width: 1px; background: #ead9bc; }
+    .event:last-child .line::after { display: none; }
+    .event p { margin: 0; color: var(--ink); font-size: 12px; }
+    .event small { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; }
+    .replay { display: grid; grid-template-columns: minmax(0,1fr) minmax(280px,.7fr); gap: 14px; align-items: start; }
+    .replay-list { display: grid; gap: 10px; }
+    .replay-item { display: grid; grid-template-columns: 30px 1fr; gap: 12px; padding: 15px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); }
+    .replay-item .num { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--gold-soft); color: var(--gold); font-size: 11px; font-weight: 700; }
+    .replay-item strong { display: block; font-size: 13px; }
+    .replay-item p { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .callout { padding-left: 15px; border-left: 3px solid var(--gold); color: var(--ink) !important; font-size: 13px !important; line-height: 1.8 !important; }
+    .toast { position: fixed; right: 25px; bottom: 23px; padding: 11px 14px; border-radius: 9px; background: var(--charcoal); color: #fff; font-size: 12px; box-shadow: var(--shadow); opacity: 0; transform: translateY(8px); pointer-events: none; transition: .2s ease; z-index: 20; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .small { color: var(--muted); font-size: 11px; line-height: 1.65; }
+    @media (max-width: 980px) {
+      .rail { width: 205px; }
+      .content { padding: 27px 22px; }
+      .grid-2, .board, .kri-layout, .closure-layout, .replay { grid-template-columns: 1fr; }
+      .sticky { position: static; }
+    }
+    @media (max-width: 720px) {
+      .app { display: block; }
+      .rail { width: 100%; padding: 14px 15px; gap: 12px; }
+      .brand { padding: 0; }
+      .label, .boundary { display: none; }
+      .nav { display: flex; overflow-x: auto; padding-bottom: 2px; }
+      .nav button { width: auto; white-space: nowrap; padding: 8px 10px; }
+      .topbar { height: 56px; padding: 0 17px; }
+      .author { display: none; }
+      .content { padding: 22px 15px 35px; }
+      .hero-main { padding: 31px 23px; }
+      .hero-foot { flex-direction: column; align-items: flex-start; padding: 14px 23px; }
+      .metrics { grid-template-columns: repeat(2,1fr); }
+      .grid-3, .result-grid, .swot-grid { grid-template-columns: 1fr; }
+      .process { grid-template-columns: repeat(2,1fr); gap: 20px 0; }
+      .process-step:nth-child(2) { border-right: 0; }
+      .five { grid-template-columns: repeat(2,1fr); }
+      .kri-grid { grid-template-columns: 1fr; }
+      .gate { grid-template-columns: 1fr; }
+      .event { grid-template-columns: 80px 17px 1fr; }
+      .table-wrap { overflow-x: auto; }
+      .matrix { min-width: 640px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="rail">
+      <div class="brand"><div class="mark">SB</div><div><strong>中英人寿总公司</strong><span>制度监督与整改闭环</span></div></div>
+      <div class="label">Internal control / 02</div>
+      <nav class="nav" aria-label="项目导航">
+        <button class="active" data-target="overview"><i>01</i>项目概览</button>
+        <button data-target="review"><i>02</i>制度审查</button>
+        <button data-target="kri"><i>03</i>8 个 KRI 字典</button>
+        <button data-target="closure"><i>04</i>整改闭环</button>
+        <button data-target="replay"><i>05</i>运行复盘</button>
+      </nav>
+      <div class="boundary"><h3>实习生权限边界</h3><p>把监督证据准备好，把责任人和期限盯住，不代替条线负责人作风险接受或问责决定。</p><ul><li>制度审查：提出意见、标依据</li><li>整改跟踪：验动作、验效果</li><li>异常事项：提示升级、保留记录</li></ul></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="crumb">监督工作台 / <strong>制度执行</strong> / 操作风险</div><div class="top-right"><a class="btn" href="../index.html">← 作品集</a><span class="env">内部工作台 · 2026 Q4</span><span class="author">法律合规部 · 2026.10—2027.01</span></div></header>
+      <div class="content">
+        <section class="view active" data-view="overview">
+          <div class="hero"><div class="hero-main"><div class="eyebrow">中英人寿保险有限公司总公司 · 法律合规部</div><h1>制度写得出来，更要证明它被执行了。</h1><p>把制度审查从“有没有规定”推进到“谁来做、何时做、留下什么证据、整改是否有效”，形成一条适合保险多条线业务的监督闭环。</p><div class="hero-meta"><span><i class="tick"></i>寿险、健康险、意外险、再保险</span><span><i class="tick"></i>销售、保全、理赔、财务、投诉、印章授权</span><span><i class="tick"></i>三道防线 · RCSA · KRI</span></div></div><div class="hero-foot"><span>工作台：<strong>寿险制度审查与操作风险整改闭环</strong></span><span>版本 1.0 · 内部流转</span></div></div>
+          <div class="metrics"><div class="metric"><strong>5 维</strong><span>依据、权限、一致性、可执行性、留痕</span></div><div class="metric"><strong>30 项</strong><span>6 条线 × 每条线 5 项巡检</span></div><div class="metric"><strong>8 个</strong><span>KRI 指标字典，带阈值和动作</span></div><div class="metric"><strong>3 项</strong><span>按期销项，双证据闸门</span></div></div>
+          <div class="section-head"><div><div class="eyebrow">Control loop</div><h2>从制度文本到整改证据，四步完成闭环</h2></div><p>监督对象不是“文件”，而是制度落地后的操作动作</p></div>
+          <div class="panel"><div class="process"><div class="process-step"><span class="num">01</span><strong>制度五维审查</strong><span>先看依据与权限，再看流程能不能执行、执行后有没有留痕。</span></div><div class="process-step"><span class="num">02</span><strong>30 项条线巡检</strong><span>销售、保全、理赔、财务、投诉、印章授权，各取 5 个可验证节点。</span></div><div class="process-step"><span class="num">03</span><strong>KRI 异常监测</strong><span>把异常波动写成指标字典，明确口径、数据源、阈值和复核动作。</span></div><div class="process-step"><span class="num">04</span><strong>双证据销项</strong><span>整改动作证据 + 效果证据同时具备，才进入销项；否则退回或升级。</span></div></div></div>
+          <div class="section-head"><div><div class="eyebrow">Control design</div><h2>这套机制如何支持日常监督</h2></div><p>把监督判断落到可重复的动作和证据</p></div>
+          <div class="grid-2"><div class="panel blue"><p class="quote">“制度审查不止摘录监管条文，而是继续追到责任部门、操作节点和销项证据。”<small>监督原则 · 先看依据，再验执行，最后核对效果</small></p></div><div class="panel"><h3>控制设计要点</h3><p>条线理解：区分销售、保全、理赔等流程差异；专业判断：区分依据、授权和可执行性；监督意识：不接受只上传一份整改说明；持续改进：把一次性审查沉淀为巡检表、KRI 字典和整改台账。</p></div></div>
+          <div class="section-head"><div><div class="eyebrow">Outcome / problem solved</div><h2>成果和确实解决的问题</h2></div><p>从“审查过了”走到“风险真的被管住”</p></div>
+          <div class="result-grid"><div class="result-card"><span class="tag">原问题 01</span><h3>制度要求与操作节点脱节</h3><p>用五维法把“有无依据”继续拆到权限、职责分离、时限和留痕，意见可以落到具体流程节点，而不是停在文字层面。</p></div><div class="result-card"><span class="tag">原问题 02</span><h3>整改容易只交一份说明</h3><p>设计双证据闸门：动作证据证明做过，效果证据证明有效；缺一项就退回补证，避免“材料闭环、风险未闭环”。</p></div><div class="result-card"><span class="tag">原问题 03</span><h3>异常监测有数但无动作</h3><p>沉淀 8 个 KRI 字典，把指标口径、阈值、数据源和触发动作放在一起，便于条线复核和月报追踪。</p></div></div>
+          <div class="verification"><strong>验证结果</strong><span>20 余份制度流程审查 · 30 余条书面意见 · 20 余项 RCSA/KRI 监测</span><span><b>模拟闭环：</b>3 项按期销项 · 2 次退回 · 1 项逾期</span><span>定位：辅助监督与证据管理，不替代条线负责人决策</span></div>
+          <div class="section-head"><div><div class="eyebrow">SWOT awareness</div><h2>把监督机制放回组织环境里看</h2></div><p>不仅识别内部问题，也考虑制度运行的外部压力</p></div>
+          <div class="swot-grid"><div class="swot"><b>Strength · 优势</b><p>把制度审查、RCSA/KRI 和整改台账连成一条证据链，既能支撑审查，也能支撑后续督办和复核。</p></div><div class="swot"><b>Weakness · 短板</b><p>KRI 口径仍需和真实数据系统校准，当前页面只作为工作台状态，不能替代正式监测报表。</p></div><div class="swot"><b>Opportunity · 机会</b><p>可继续把高频退回原因沉淀为制度模板和培训清单，推动问题从个案整改转向流程预防。</p></div><div class="swot"><b>Threat · 风险</b><p>监管规则更新、跨条线职责不清和指标口径漂移，都可能让“合规形式”掩盖操作风险，必须保留抽查和效果验证。</p></div></div>
+          <div class="section-head"><div><div class="eyebrow">Company & role fit</div><h2>为什么这个项目对中英人寿和合规岗有意义</h2></div><p>不是泛泛讲“细心”，而是对准保险内控岗位的工作内容</p></div>
+          <div class="panel gold"><p>中英人寿公开信息显示，其经营范围包括人寿、健康、意外伤害保险及相关再保险业务。多险种、多渠道和总公司管理场景意味着制度监督要能跨条线看权限、流程、证据和风险指标，而不是只做单一制度的文字校对。</p></div>
+          <div class="fit-grid" style="margin-top:12px"><div class="fit-card"><span class="tag">Regulatory translation</span><h3>能把规则翻成动作</h3><p>用制度—监管条文对照和五维法，把监管要求转成条线节点、责任人、时限与留痕字段。</p></div><div class="fit-card"><span class="tag">Control testing</span><h3>有内控和操作风险意识</h3><p>用 30 项巡检、RCSA 和 KRI 观察执行偏差，体现你知道风险识别之后还要验证控制是否有效。</p></div><div class="fit-card"><span class="tag">Evidence closure</span><h3>能推动整改闭环</h3><p>不接受“已整改”四个字，要求动作证据和效果证据双齐，能识别退回和逾期并保留升级痕迹。</p></div><div class="fit-card"><span class="tag">Professional basics</span><h3>有文字、数据和协同基础</h3><p>把书面意见、Excel 台账、月报和跨部门沟通放在一个流程里，符合合规岗位对执行力与表达力的实际要求。</p></div></div>
+          <p class="source-note">业务口径：寿险多条线制度审查、RCSA/KRI 监测与整改台账；数据为内部工作流合成样本。</p>
+        </section>
+
+        <section class="view" data-view="review">
+          <div class="eyebrow">02 / Policy review</div><h2>制度审查台</h2><p class="lead">选择一个制度样本，沿着五维法看书面意见如何落到流程、责任和留痕。展示的是审查辅助台，不是审批结论。</p>
+          <div class="toolbar"><span class="hint">样本范围：3 份；完整口径为 20 余份制度流程、30 余条书面意见</span><button class="btn primary" id="createOpinion">生成书面意见草稿</button></div>
+          <div class="board"><div class="list" id="policyList"></div><div class="panel" id="policyDetail"></div></div>
+          <div class="section-head"><div><div class="eyebrow">Inspection design</div><h2>30 项巡检如何避免“只看文件”</h2></div><p>每条线 5 项，覆盖制度、流程、证据和责任</p></div>
+          <div class="panel table-wrap"><table class="matrix"><thead><tr><th>业务条线</th><th>巡检 1</th><th>巡检 2</th><th>巡检 3</th><th>巡检 4</th><th>巡检 5</th></tr></thead><tbody><tr><td><strong>销售</strong></td><td>适当性与双录</td><td>回访时限</td><td>费用/激励授权</td><td>异常件复核</td><td>证据归档</td></tr><tr><td><strong>保全</strong></td><td>身份核验</td><td>授权分级</td><td>资料完整性</td><td>时限控制</td><td>回退留痕</td></tr><tr><td><strong>理赔</strong></td><td>受理登记</td><td>材料补正</td><td>核赔权限</td><td>超期预警</td><td>拒付复核</td></tr><tr><td><strong>财务</strong></td><td>付款授权</td><td>对账差异</td><td>复核分离</td><td>异常冲销</td><td>凭证留存</td></tr><tr><td><strong>投诉</strong></td><td>分类分派</td><td>响应时限</td><td>升级机制</td><td>回访记录</td><td>重复投诉分析</td></tr><tr><td><strong>印章授权</strong></td><td>申请人权限</td><td>审批链条</td><td>用印台账</td><td>版本一致</td><td>归档可追溯</td></tr></tbody></table></div>
+        </section>
+
+        <section class="view" data-view="kri">
+          <div class="eyebrow">03 / KRI dictionary</div><h2>8 个 KRI 指标字典</h2><p class="lead">指标不是为了做漂亮的红绿灯，而是为了在异常出现时回答：谁复核、看什么证据、下一步做什么。</p>
+          <div class="toolbar"><select id="kriFilter" aria-label="按业务条线筛选"><option value="all">全部条线</option><option value="销售">销售</option><option value="保全">保全</option><option value="理赔">理赔</option><option value="投诉">投诉</option><option value="财务">财务</option><option value="印章授权">印章授权</option></select><span class="hint" id="kriCount"></span></div>
+          <div class="kri-layout"><div class="kri-grid" id="kriGrid"></div><div class="panel sticky" id="kriDetail"></div></div>
+        </section>
+
+        <section class="view" data-view="closure">
+          <div class="eyebrow">04 / Remediation closure</div><h2>整改闭环台</h2><p class="lead">整改状态不是“已上传”就结束。选中案例，查看动作证据、效果证据和退回原因，执行销项闸门。</p>
+          <div class="toolbar"><span class="hint">样本跟踪：3 项按期销项 · 2 次退回 · 1 项逾期</span><button class="btn gold" id="verifyCase">复核当前案例</button></div>
+          <div class="closure-layout"><div class="case-list" id="caseList"></div><div class="panel case-detail" id="caseDetail"></div></div>
+        </section>
+
+        <section class="view" data-view="replay">
+          <div class="eyebrow">05 / Operating review</div><h2>运行复盘</h2><p class="lead">记录这套监督机制的设计依据、运行结果和下一轮迭代方向，供条线复核和持续修订。</p>
+          <div class="replay"><div class="replay-list"><div class="replay-item"><div class="num">01</div><div><strong>为什么不只做制度对照表？</strong><p>因为保险制度的风险不只在条文有没有写，还在授权是否清楚、流程是否能执行、证据是否能留下。审查扩展为五维，才能把意见落到条线动作。</p></div></div><div class="replay-item"><div class="num">02</div><div><strong>双证据闸门解决了什么？</strong><p>很多整改能拿出“培训通知、制度修订稿”，但这些只是动作证据；如果没有异常率下降、抽查通过或重复问题减少等效果证据，就不能证明风险被控制。</p></div></div><div class="replay-item"><div class="num">03</div><div><strong>如何处理退回和逾期？</strong><p>把原因结构化：缺动作、缺效果、口径不清或责任人不明确。对逾期事项保留提醒记录并提示升级，当前工作台负责证据和节奏管理。</p></div></div><div class="replay-item"><div class="num">04</div><div><strong>下一轮如何迭代？</strong><p>先和真实数据源校准 8 个 KRI 的口径，再按退回原因更新制度模板和培训清单；仍然保留抽查，防止指标正常但实际操作走样。</p></div></div></div><div class="panel gold"><h3>控制机制摘要</h3><p class="callout">把制度要求拆成检查点，把整改要求拆成证据，把异常信号拆成下一步动作。</p><h3 style="margin-top:23px">运行边界</h3><p>当前数据为合成样本，KRI 数值和案例用于展示工作机制；真实销项仍需要条线负责人、合规负责人或授权管理人员确认。</p><h3 style="margin-top:23px">运行结论</h3><p>制度审查、风险监测和整改台账之间形成一条可追溯的线。</p></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const policies = [
+      { id: 'SB-P-06', title: '销售渠道合作管理办法', type: '销售', status: '需补充意见', statusClass: 'warn', owner: '销售管理部', opinion: '制度已覆盖合作准入，但应把授权边界、双录例外和回访证据写成可检查节点，避免条线执行时依赖口头约定。', dims: [['依据', '已具备'], ['权限', '需细化'], ['一致性', '需比对'], ['可执行性', '需补强'], ['留痕', '缺口']], notes: ['合作机构准入依据已列明，但未映射到年度复核材料。', '授权边界没有区分机构、人员和系统权限。', '异常回访的复核责任人和证据位置不够清楚.'] },
+      { id: 'SB-P-12', title: '理赔授权与超期管理细则', type: '理赔', status: '可进入复核', statusClass: 'good', owner: '理赔管理部', opinion: '制度结构较完整，建议把超期预警、复核触发和拒付复核的证据字段统一，方便后续 KRI 监测与抽查。', dims: [['依据', '已具备'], ['权限', '已具备'], ['一致性', '可接受'], ['可执行性', '有条件'], ['留痕', '需补强']], notes: ['授权分级与额度表已对应。', '超期管理有时限，但未统一预警和复核字段。'] },
+      { id: 'SB-P-19', title: '印章使用与授权管理流程', type: '印章授权', status: '高关注', statusClass: 'bad', owner: '综合管理部', opinion: '流程写明申请、审批和归档，但版本一致性与台账复核仍需落到操作证据；建议增加抽查频次和责任人。', dims: [['依据', '已具备'], ['权限', '需细化'], ['一致性', '高关注'], ['可执行性', '需补强'], ['留痕', '高关注']], notes: ['申请单、审批单和最终文件的版本校验字段缺失。', '印章台账与归档目录之间缺少定期抽查记录。', '异常用印的上报路径应单独列示。'] }
+    ];
+    const kris = [
+      { code: 'KRI-01', line: '销售', title: '销售回访超期率', desc: '观察回访时限是否被渠道执行。', threshold: '关注：> 3%；预警：> 5%', source: '回访系统 / 月度抽样', owner: '销售管理部', action: '复核超期原因，抽查录音与责任人，必要时启动专项整改。' },
+      { code: 'KRI-02', line: '销售', title: '异常销售件复核完成率', desc: '关注异常件是否完成二次复核。', threshold: '预警：< 98%', source: '异常件台账 / 复核记录', owner: '销售合规岗', action: '列出未复核件，锁定责任人和完成时限。' },
+      { code: 'KRI-03', line: '保全', title: '保全件超期率', desc: '观察资料补正与业务处理是否超时。', threshold: '关注：> 2%；预警：> 4%', source: '保全系统 / 业务台账', owner: '保全管理部', action: '区分客户原因与内部原因，复核补正通知留痕。' },
+      { code: 'KRI-04', line: '理赔', title: '理赔超期复核缺失数', desc: '观察超期案件是否按规则触发复核。', threshold: '预警：> 0 件', source: '理赔系统 / 超期清单', owner: '理赔管理部', action: '核对授权、原因和复核结论，必要时升级。' },
+      { code: 'KRI-05', line: '投诉', title: '重复投诉升级率', desc: '观察同一问题是否反复发生。', threshold: '关注：环比上升；预警：连续两月上升', source: '投诉台账 / 回访记录', owner: '客户服务部', action: '按问题类型聚类，核查是否需要流程或培训整改。' },
+      { code: 'KRI-06', line: '财务', title: '异常冲销复核完成率', desc: '关注冲销事项是否经过职责分离复核。', threshold: '预警：< 100%', source: '财务凭证 / 复核台账', owner: '财务管理部', action: '补核复核记录，检查是否存在同人申请与复核。' },
+      { code: 'KRI-07', line: '印章授权', title: '用印申请退回率', desc: '关注材料缺失和版本不一致是否高发。', threshold: '关注：> 5%；预警：> 8%', source: '用印台账 / 退回原因', owner: '综合管理部', action: '按退回原因更新清单，抽查最终文件与审批版本。' },
+      { code: 'KRI-08', line: '保全', title: '制度执行证据缺失数', desc: '观察抽查时是否无法提供关键凭证。', threshold: '预警：> 0 项', source: '内控抽查 / 证据目录', owner: '条线内控岗', action: '先补证，再判断是执行缺失还是留痕缺失，并记录整改。' }
+    ];
+    const cases = [
+      { id: 'R-021', title: '销售回访超期复核', owner: '销售管理部', status: '按期销项', statusClass: 'good', returns: 0, action: '完成超期件复核并更新回访提醒规则。', effect: '连续两周抽查 40 件，超期率回到关注线以下。', events: [['10/08', '发现问题', '超期回访未统一分派责任人'], ['10/12', '完成动作', '新增责任人字段和提醒规则'], ['10/26', '效果验证', '抽查 40 件，超期率回落'], ['10/28', '按期销项', '动作证据与效果证据齐备']] },
+      { id: 'R-024', title: '理赔超期授权复核', owner: '理赔管理部', status: '按期销项', statusClass: 'good', returns: 0, action: '补齐超期触发复核和授权记录。', effect: '抽查超期案件，复核记录完整率达到要求。', events: [['10/09', '发现问题', '超期案件缺少统一复核记录'], ['10/16', '完成动作', '启用超期复核清单'], ['10/30', '效果验证', '抽查记录完整'], ['11/02', '按期销项', '证据通过复核']] },
+      { id: 'R-027', title: '用印版本一致性', owner: '综合管理部', status: '按期销项', statusClass: 'good', returns: 0, action: '在用印申请中增加最终文件版本核对。', effect: '连续抽查 25 件，申请、审批与归档版本一致。', events: [['10/11', '发现问题', '最终文件版本缺少核对字段'], ['10/18', '完成动作', '新增版本号与复核人字段'], ['11/04', '效果验证', '抽查 25 件无版本差异'], ['11/06', '按期销项', '双证据齐备']] },
+      { id: 'R-031', title: '投诉重复问题整改', owner: '客户服务部', status: '退回补证', statusClass: 'warn', returns: 2, action: '完成重复投诉分类并开展条线培训。', effect: '需要提交培训签到、抽查结果及重复投诉趋势。', events: [['10/20', '发现问题', '同类投诉连续出现'], ['10/27', '首次退回', '只有培训通知，缺签到与效果'], ['11/06', '再次退回', '补交签到，但缺趋势验证'], ['11/13', '当前状态', '待补效果证据']] },
+      { id: 'R-034', title: '保全资料补正时限', owner: '保全管理部', status: '逾期跟进', statusClass: 'bad', returns: 0, action: '统一补正通知模板并设置超期升级。', effect: '需提供模板启用记录、超期清单和复核结论。', events: [['10/24', '发现问题', '补正通知口径不一致'], ['11/02', '承诺完成', '条线承诺 11/10 前完成'], ['11/16', '逾期提醒', '未提交效果证据，已提示升级'], ['11/20', '当前状态', '责任人需说明原因并补交材料']] }
+    ];
+    const state = { policy: 0, kri: 0, case: 0 };
+    const $ = id => document.getElementById(id);
+    function toast(text) { const t = $('toast'); t.textContent = text; t.classList.add('show'); clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove('show'), 2200); }
+    function renderPolicies() { $('policyList').innerHTML = '<div class="list-head">制度样本 / 点击查看五维审查</div>' + policies.map((p, i) => `<button class="list-item ${i === state.policy ? 'selected' : ''}" data-policy="${i}"><span class="status ${p.statusClass}">${p.status}</span><strong>${p.title}</strong><span>${p.id} · ${p.owner}</span></button>`).join(''); document.querySelectorAll('[data-policy]').forEach(el => el.addEventListener('click', () => { state.policy = Number(el.dataset.policy); renderPolicies(); renderPolicyDetail(); })); }
+    function renderPolicyDetail() { const p = policies[state.policy]; $('policyDetail').innerHTML = `<div class="detail-head"><div><h2>${p.title}</h2><p>${p.id} · 责任条线：${p.owner}</p></div><span class="status ${p.statusClass}">${p.status}</span></div><div class="opinion"><b>书面意见摘要：</b>${p.opinion}</div><div class="five">${p.dims.map((d, i) => `<div class="five-item"><span class="n">D${i + 1}</span><strong>${d[0]}</strong><span>${d[1]}</span></div>`).join('')}</div><h3>审查记录</h3>${p.notes.map((n, i) => `<div style="padding:11px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)"><b style="color:var(--gold);margin-right:8px">0${i + 1}</b>${n}</div>`).join('')}<p class="small" style="margin:14px 0 0">页面展示的是意见草稿和依据定位，最终意见需要回到监管条文、制度原文和条线事实核验。</p>`; }
+    function renderKris() { const filter = $('kriFilter').value; const shown = kris.filter(k => filter === 'all' || k.line === filter); $('kriCount').textContent = `展示 ${shown.length} / 8 个指标字典`; $('kriGrid').innerHTML = shown.map(k => `<div class="kri ${kris.indexOf(k) === state.kri ? 'selected' : ''}" data-kri="${kris.indexOf(k)}"><div class="kri-top"><code>${k.code}</code><span class="status ${k.line === '投诉' ? 'warn' : 'good'}">${k.line}</span></div><strong>${k.title}</strong><p>${k.desc}</p></div>`).join(''); document.querySelectorAll('[data-kri]').forEach(el => el.addEventListener('click', () => { state.kri = Number(el.dataset.kri); renderKris(); renderKriDetail(); })); }
+    function renderKriDetail() { const k = kris[state.kri]; $('kriDetail').innerHTML = `<div class="eyebrow">Selected KRI</div><h3 style="margin-top:8px">${k.code} · ${k.title}</h3><div class="key"><span>指标含义</span><strong>${k.desc}</strong></div><div class="key"><span>阈值示例</span><strong>${k.threshold}</strong></div><div class="key"><span>数据源</span><strong>${k.source}</strong></div><div class="key"><span>责任人</span><strong>${k.owner}</strong></div><div class="key"><span>触发动作</span><strong>${k.action}</strong></div><p class="small" style="margin:14px 0 0">KRI 的价值在于动作可追溯，不在于把所有指标都做成红色预警。</p>`; }
+    function renderCases() { $('caseList').innerHTML = cases.map((c, i) => `<div class="case ${i === state.case ? 'selected' : ''}" data-case="${i}"><div class="case-top"><strong>${c.title}</strong><span class="status ${c.statusClass}">${c.status}</span></div><p>${c.id} · ${c.owner}${c.returns ? ` · 已退回 ${c.returns} 次` : ''}</p></div>`).join(''); document.querySelectorAll('[data-case]').forEach(el => el.addEventListener('click', () => { state.case = Number(el.dataset.case); renderCases(); renderCaseDetail(); })); }
+    function renderCaseDetail() { const c = cases[state.case]; const complete = c.statusClass === 'good'; $('caseDetail').innerHTML = `<div class="detail-head"><div><h2>${c.title}</h2><p>${c.id} · 责任部门：${c.owner}</p></div><span class="status ${c.statusClass}">${c.status}</span></div><div class="gate"><div class="evidence ${complete ? 'complete' : 'missing'}"><b>${complete ? '✓' : '△'} 动作证据</b><span>${c.action}</span><small>${complete ? '已核验：制度/流程、责任人或培训等材料' : '当前缺口：需要补充可核验的动作材料'}</small></div><div class="evidence ${complete ? 'complete' : 'missing'}"><b>${complete ? '✓' : '△'} 效果证据</b><span>${c.effect}</span><small>${complete ? '已核验：抽查结果或指标趋势' : '当前缺口：不能只用“已完成”替代效果证明'}</small></div></div><div class="opinion"><b>销项判断：</b>${complete ? '双证据齐备，可进入按期销项记录。' : c.statusClass === 'bad' ? '已逾期，需保留提醒记录并提示责任部门说明原因。' : `退回补证（累计 ${c.returns} 次），当前不能销项。`}</div><h3 style="margin-top:19px">时间线</h3><div class="timeline">${c.events.map(e => `<div class="event"><time>${e[0]}</time><div class="line"></div><p>${e[1]}<small>${e[2]}</small></p></div>`).join('')}</div>`; }
+    document.querySelectorAll('[data-target]').forEach(btn => btn.addEventListener('click', () => { const target = btn.dataset.target; document.querySelectorAll('[data-target]').forEach(b => b.classList.toggle('active', b === btn)); document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.dataset.view === target)); scrollTo({ top: 0, behavior: 'smooth' }); }));
+    $('createOpinion').addEventListener('click', () => toast('意见草稿已生成：权限边界、执行节点、留痕证据')); $('kriFilter').addEventListener('change', renderKris); $('verifyCase').addEventListener('click', () => { const c = cases[state.case]; toast(c.statusClass === 'good' ? '复核通过：双证据齐备，可记录销项' : '复核未通过：已生成补证或逾期提醒'); });
+    renderPolicies(); renderPolicyDetail(); renderKris(); renderKriDetail(); renderCases(); renderCaseDetail();
+  </script>
+</body>
+</html>
