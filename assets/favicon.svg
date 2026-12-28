@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#1c2a24"/>
+  <rect x="5" y="5" width="54" height="54" rx="9" fill="none" stroke="#e7d9b8" stroke-opacity=".38"/>
+  <text x="32" y="45" text-anchor="middle" font-family="Songti SC, STSong, SimSun, Noto Serif SC, serif" font-size="36" font-weight="700" fill="#f4ead2">何</text>
+</svg>
