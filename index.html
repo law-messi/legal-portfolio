@@ -75,7 +75,7 @@
   .dossier-list a:hover{border-bottom-color:var(--seal);color:var(--seal)}
 
   /* ---------- 目录 ---------- */
-  .toc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;margin-top:54px}
+  .toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin-top:54px}
   .toc a{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:baseline;border-top:2px solid var(--ink);padding:14px 4px 16px 0;transition:.18s}
   .toc a:hover{background:rgba(251,248,239,.7);padding-left:8px}
   .toc span{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--seal)}
@@ -135,15 +135,6 @@
   .xp-item p{font-size:13px;color:var(--ink2);line-height:1.82}
   .xp-logo{height:24px;width:auto;justify-self:end;margin-top:4px;opacity:.95}
 
-  /* ---------- 使用说明 ---------- */
-  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-  .steps li{border-top:2px solid var(--ink);padding-top:14px}
-  .steps li span{display:block;font-family:var(--serif);font-size:27px;font-weight:700;line-height:1;color:var(--seal)}
-  .steps h3{font-size:15px;margin:10px 0 4px;letter-spacing:.03em}
-  .steps p{font-size:13px;color:var(--ink2);line-height:1.85}
-  .boundary{margin-top:28px;border:1px solid var(--line);border-left:4px solid var(--seal);background:#f7f1df;padding:17px 22px;font-size:12.5px;line-height:1.85;color:var(--ink2)}
-  .boundary b{display:block;color:var(--seal);font-size:12.5px;letter-spacing:.1em;margin-bottom:2px}
-
   /* ---------- 页脚 ---------- */
   .foot{margin-top:74px;border-top:2px solid var(--ink);padding:20px 0 46px;display:grid;grid-template-columns:1fr auto;gap:4px 24px;font-size:12px;color:var(--muted);line-height:1.9}
   .foot b{color:var(--ink);letter-spacing:.05em}
@@ -171,7 +162,6 @@
     .xp-item{grid-template-columns:1fr;gap:4px}
     .xp-item time{padding-top:0}
     .xp-logo{display:none}
-    .steps{grid-template-columns:1fr}
     .foot{grid-template-columns:1fr}
   }
   @media (max-width:520px){
@@ -195,7 +185,6 @@
       <a href="#projects">项目作品</a>
       <a href="#research">调研成果</a>
       <a href="#experience">实习经历</a>
-      <a href="#guide">使用说明</a>
     </nav>
     <a class="head-mail" href="mailto:13885632081@163.com">13885632081@163.com</a>
   </div>
@@ -210,10 +199,10 @@
         <div>
           <p class="kicker">法务实习作品集 · 2027 届</p>
           <h1>把实习里反复做的<span class="nb">审查</span>、<br class="br-d">监督和整改，做成<br class="br-d">两套能点开看的工作台。</h1>
-          <p class="lead">我是何镇杰，西南民族大学法学院 2027 届本科。两段企业实习，一段在医疗器械公司的法务部审合同，一段在保险公司总公司的法律合规部做制度审查和整改跟踪。这两个网页可以直接操作：切样本、勾材料、粘一段合同文字试规则匹配，都可以。</p>
+          <p class="lead">我是何镇杰，西南民族大学法学院 2027 届本科。两段企业实习，一段在医疗器械公司的法务部审合同，一段在保险公司总公司的法律合规部做制度审查和整改跟踪。下面两个网页是这两段实习留下来的东西：合同怎么审、规则怎么查、供应商怎么评、整改怎么销，都放在里面。</p>
           <div class="cta-row">
             <a class="btn-solid" href="#projects">看两个项目 <span>↓</span></a>
-            <a class="btn-line" href="#research">先看调研成果</a>
+            <a class="btn-line" href="#research">调研成果</a>
           </div>
         </div>
 
@@ -243,7 +232,6 @@
         <a href="#projects"><span>01</span><b>项目作品</b><i>2 套可交互工作台</i></a>
         <a href="#research"><span>02</span><b>调研成果</b><i>2 份报告 · 1 篇论文</i></a>
         <a href="#experience"><span>03</span><b>实习经历</b><i>6 段，其中 2 段企业实习</i></a>
-        <a href="#guide"><span>04</span><b>使用说明</b><i>怎么用 · 边界在哪</i></a>
       </nav>
     </section>
 
@@ -253,7 +241,7 @@
         <div class="sec-no">01</div>
         <div>
           <h2>项目作品</h2>
-          <p>两个项目都在岗位里做过初版，后来整理成了能操作的网页。建议先看概览，再试工具，最后看复盘。</p>
+          <p>两个项目都在岗位上做过初版，后来整理成了能操作的网页。</p>
         </div>
       </header>
 
@@ -400,46 +388,12 @@
       </ol>
     </section>
 
-    <!-- 04 使用说明 -->
-    <section class="sec" id="guide">
-      <header class="sec-head">
-        <div class="sec-no">04</div>
-        <div>
-          <h2>怎么看这两套页面</h2>
-          <p>不用装任何东西，点开就能用。页面里的按钮、筛选和勾选都是真的，数据只在浏览器本地算，不上传。</p>
-        </div>
-      </header>
-
-      <ol class="steps">
-        <li>
-          <span>01</span>
-          <h3>先看概览</h3>
-          <p>每个项目的第一页写了两件事：这个岗位原来卡在哪，我用什么结构去解。</p>
-        </li>
-        <li>
-          <span>02</span>
-          <h3>再动手试</h3>
-          <p>合同审查台能切换样本看风险发现；准入页勾选材料会实时算分、触发红线；规则库可以粘一段合同文字试匹配。</p>
-        </li>
-        <li>
-          <span>03</span>
-          <h3>最后看复盘</h3>
-          <p>每个项目最后一页写了怎么自测、漏了多少、还有哪些没做好。时间紧的话，直接跳到这一页。</p>
-        </li>
-      </ol>
-
-      <div class="boundary">
-        <b>使用边界</b>
-        两套页面都是结构演示，数据为合成样本，不含任何真实合同、客户或公司内部信息，也不代表已经在企业内正式上线。页面里出现的公司名称和标识只用来标注实习单位，不是公司官方发布。三份调研材料为团队成果，署名与分工以原稿和学校记录为准。
-      </div>
-    </section>
-
     <footer class="foot">
       <div><b>何镇杰</b> · 西南民族大学法学院 2027 届</div>
       <div>2026.12 更新</div>
       <div>138 8563 2081 · 13885632081@163.com</div>
       <div>求职方向：企业法务 / 合规 · 纪检监察 / 内控监督</div>
-      <div class="foot-note">页面里的公司名称与标识仅用于标注实习单位，不代表公司官方发布。</div>
+      <div class="foot-note">两套工作台为结构演示，数据是合成样本，不含真实合同、客户或公司内部信息；页面里的公司名称与标识仅用于标注实习单位，不代表公司官方发布。三份调研材料为团队成果，署名与分工以原稿和学校记录为准。</div>
     </footer>
 
   </div>
