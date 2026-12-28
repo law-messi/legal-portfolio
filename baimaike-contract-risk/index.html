@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>百迈科法务部｜合同与供应商风险工作台</title>
+  <style>
+    :root {
+      --ink: #172231;
+      --muted: #6b7785;
+      --line: #dfe5eb;
+      --paper: #f7f9fb;
+      --surface: #ffffff;
+      --navy: #0f253d;
+      --blue: #1c6e8c;
+      --blue-soft: #e8f3f7;
+      --teal: #147d75;
+      --teal-soft: #e8f5f2;
+      --amber: #b9671e;
+      --amber-soft: #fff4e7;
+      --red: #b7464d;
+      --red-soft: #fff0f1;
+      --shadow: 0 16px 40px rgba(15, 37, 61, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.55; }
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+    .app { min-height: 100vh; display: flex; }
+    .rail { width: 238px; background: var(--navy); color: #dce7f0; padding: 24px 16px; display: flex; flex-direction: column; gap: 26px; }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 0 10px; }
+    .brand-mark { width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.38); border-radius: 10px; display: grid; place-items: center; font-weight: 700; color: #fff; letter-spacing: -.05em; }
+    .brand strong { display: block; font-size: 14px; letter-spacing: .05em; color: #fff; }
+    .brand span { display: block; margin-top: 2px; font-size: 11px; color: #98afc3; }
+    .rail-label { padding: 0 12px; font-size: 11px; color: #7992a7; letter-spacing: .14em; text-transform: uppercase; }
+    .nav { display: grid; gap: 5px; }
+    .nav button { width: 100%; text-align: left; border: 0; border-radius: 9px; background: transparent; color: #aec1d1; padding: 10px 12px; font-size: 13px; display: flex; align-items: center; gap: 10px; }
+    .nav button:hover, .nav button.active { background: rgba(255,255,255,.1); color: #fff; }
+    .nav-index { width: 21px; height: 21px; border: 1px solid rgba(255,255,255,.25); border-radius: 6px; display: inline-grid; place-items: center; font-size: 10px; color: #8fa8bb; }
+    .nav button.active .nav-index { background: #d4e9f2; color: var(--navy); border-color: #d4e9f2; }
+    .scope { margin-top: auto; border-top: 1px solid rgba(255,255,255,.12); padding: 18px 10px 0; }
+    .scope h3 { margin: 0 0 10px; font-size: 12px; color: #fff; }
+    .scope p { margin: 0 0 10px; font-size: 11px; line-height: 1.6; color: #9eb1c1; }
+    .scope ul { margin: 0; padding: 0 0 0 16px; color: #9eb1c1; font-size: 11px; line-height: 1.7; }
+    .main { min-width: 0; flex: 1; }
+    .topbar { height: 64px; padding: 0 34px; background: rgba(255,255,255,.9); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 16px; position: sticky; top: 0; z-index: 5; backdrop-filter: blur(12px); }
+    .crumb { color: var(--muted); font-size: 12px; }
+    .crumb strong { color: var(--ink); font-weight: 600; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .env { border: 1px solid #c8dfd8; background: #f1faf7; color: var(--teal); border-radius: 999px; padding: 5px 10px; font-size: 11px; }
+    .author { color: var(--muted); font-size: 12px; }
+    .content { max-width: 1260px; margin: 0 auto; padding: 34px; }
+    .view { display: none; animation: appear .24s ease; }
+    .view.active { display: block; }
+    @keyframes appear { from { opacity: .3; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .eyebrow { color: var(--blue); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 680px; margin-bottom: 16px; font-size: clamp(29px, 4vw, 50px); letter-spacing: -.045em; line-height: 1.12; font-weight: 650; }
+    h2 { margin-bottom: 8px; font-size: 24px; letter-spacing: -.025em; font-weight: 650; }
+    h3 { margin-bottom: 6px; font-size: 15px; font-weight: 650; }
+    .lead { max-width: 700px; color: var(--muted); font-size: 15px; line-height: 1.8; }
+    .hero { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 18px; overflow: hidden; }
+    .hero-main { padding: 42px 44px 35px; position: relative; }
+    .hero-main::after { content: ""; position: absolute; width: 290px; height: 290px; right: 6%; top: -100px; border-radius: 50%; background: radial-gradient(circle, rgba(28,110,140,.14), rgba(28,110,140,0) 68%); pointer-events: none; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 9px 18px; margin-top: 25px; color: var(--muted); font-size: 12px; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+    .hero-foot { border-top: 1px solid var(--line); padding: 17px 44px; display: flex; justify-content: space-between; align-items: center; gap: 14px; color: var(--muted); font-size: 12px; }
+    .hero-foot strong { color: var(--ink); font-weight: 600; }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0 28px; }
+    .metric { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 17px 18px; }
+    .metric .num { display: block; color: var(--navy); font-size: 26px; font-weight: 700; letter-spacing: -.03em; }
+    .metric .label { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin: 36px 0 15px; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 12px; }
+    .grid-2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+    .panel.soft-blue { background: var(--blue-soft); border-color: #cfe5ed; }
+    .panel.soft-amber { background: var(--amber-soft); border-color: #f2dcc1; }
+    .panel.soft-teal { background: var(--teal-soft); border-color: #cce8df; }
+    .panel p { color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .flow { display: grid; gap: 0; }
+    .flow-step { display: grid; grid-template-columns: 34px 1fr; gap: 13px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .flow-step:last-child { border-bottom: 0; }
+    .flow-num { width: 28px; height: 28px; border: 1px solid #b7d1dc; color: var(--blue); border-radius: 8px; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+    .flow-step strong { display: block; font-size: 13px; }
+    .flow-step span { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+    .quote { margin: 0; color: var(--navy); font-size: 16px; line-height: 1.75; font-weight: 600; }
+    .quote small { display: block; margin-top: 13px; color: var(--muted); font-size: 11px; font-weight: 400; }
+    .deliverable { min-height: 150px; }
+    .deliverable .tag { color: var(--blue); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .deliverable p { margin: 10px 0 0; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 24px 0 14px; }
+    .toolbar .hint { color: var(--muted); font-size: 12px; }
+    .btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 8px 12px; font-size: 12px; }
+    .btn:hover { border-color: #9db5c0; background: #fbfdfe; }
+    .btn.primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .btn.primary:hover { background: #1c3d5c; }
+    .btn.teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+    select, input[type="text"] { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+    .board { display: grid; grid-template-columns: minmax(275px, .74fr) minmax(0, 1.26fr); gap: 14px; align-items: start; }
+    .list { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .list-head { padding: 14px 17px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .list-item { width: 100%; padding: 16px 17px; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+    .list-item:last-child { border-bottom: 0; }
+    .list-item:hover, .list-item.selected { background: #f3f8fa; }
+    .list-item.selected { box-shadow: inset 3px 0 0 var(--blue); }
+    .list-item strong { display: block; font-size: 13px; }
+    .list-item .sub { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; }
+    .status { display: inline-flex; padding: 3px 7px; border-radius: 999px; font-size: 10px; line-height: 1.2; }
+    .status.high { background: var(--red-soft); color: var(--red); }
+    .status.mid { background: var(--amber-soft); color: var(--amber); }
+    .status.ok { background: var(--teal-soft); color: var(--teal); }
+    .detail { min-width: 0; }
+    .detail-head { display: flex; align-items: start; justify-content: space-between; gap: 15px; margin-bottom: 16px; }
+    .detail-head h2 { margin: 0; font-size: 21px; }
+    .detail-head p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .five-questions { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 7px; margin: 18px 0; }
+    .question { border: 1px solid var(--line); background: #fbfcfd; border-radius: 9px; padding: 11px 9px; min-height: 82px; }
+    .question .qno { display: block; color: var(--blue); font-size: 10px; font-weight: 700; }
+    .question strong { display: block; margin-top: 4px; font-size: 11px; line-height: 1.35; }
+    .question span { display: block; margin-top: 6px; color: var(--muted); font-size: 10px; }
+    .finding { display: grid; grid-template-columns: 31px 1fr auto; gap: 12px; align-items: start; border-top: 1px solid var(--line); padding: 15px 0; }
+    .finding-no { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: var(--red-soft); color: var(--red); font-size: 11px; font-weight: 700; }
+    .finding strong { display: block; font-size: 13px; }
+    .finding p { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .finding-action { border-left: 1px solid var(--line); padding-left: 14px; min-width: 190px; }
+    .finding-action span { display: block; color: var(--muted); font-size: 10px; }
+    .finding-action strong { margin-top: 4px; font-size: 12px; color: var(--navy); }
+    .rule-toolbar { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; margin: 16px 0; }
+    .rule-layout { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(260px,.75fr); gap: 14px; align-items: start; }
+    .rule-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+    .rule { border: 1px solid var(--line); border-radius: 11px; padding: 15px; background: var(--surface); cursor: pointer; }
+    .rule:hover, .rule.selected { border-color: #8bb7c4; background: #f7fbfc; }
+    .rule-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .rule code { color: var(--blue); font-size: 10px; }
+    .rule strong { display: block; margin-top: 7px; font-size: 13px; }
+    .rule p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+    .rule-detail { position: sticky; top: 83px; }
+    .rule-detail .key { border-bottom: 1px solid var(--line); padding: 10px 0; }
+    .rule-detail .key:last-child { border-bottom: 0; padding-bottom: 0; }
+    .rule-detail .key span { display: block; color: var(--muted); font-size: 11px; }
+    .rule-detail .key strong { display: block; margin-top: 3px; font-size: 13px; }
+    .supplier-layout { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(260px,.9fr); gap: 14px; align-items: start; }
+    .supplier-list { display: grid; gap: 8px; }
+    .supplier-row { display: grid; grid-template-columns: 25px 1fr auto; align-items: center; gap: 10px; border-bottom: 1px solid var(--line); padding: 10px 0; }
+    .supplier-row:last-child { border-bottom: 0; }
+    .supplier-row input { width: 15px; height: 15px; accent-color: var(--teal); }
+    .supplier-row strong { font-size: 12px; }
+    .supplier-row span { display: block; color: var(--muted); font-size: 10px; }
+    .veto { color: var(--red) !important; font-size: 10px !important; }
+    .score { position: sticky; top: 83px; }
+    .score-value { display: flex; align-items: baseline; gap: 6px; margin: 8px 0 14px; }
+    .score-value strong { font-size: 42px; line-height: 1; letter-spacing: -.06em; }
+    .score-value span { color: var(--muted); font-size: 12px; }
+    .progress { height: 8px; background: #e9eef1; border-radius: 99px; overflow: hidden; }
+    .progress span { display: block; height: 100%; border-radius: inherit; background: var(--teal); transition: width .2s ease; }
+    .score-meta { display: flex; justify-content: space-between; margin: 7px 0 18px; color: var(--muted); font-size: 11px; }
+    .decision { border-radius: 10px; padding: 13px; background: var(--teal-soft); color: var(--teal); font-size: 12px; line-height: 1.6; }
+    .decision.warn { background: var(--red-soft); color: var(--red); }
+    .matrix { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .matrix th, .matrix td { border-bottom: 1px solid var(--line); padding: 11px 8px; text-align: left; vertical-align: top; }
+    .matrix th { color: var(--muted); font-size: 11px; font-weight: 500; }
+    .matrix td strong { font-weight: 600; }
+    .matrix .step { color: var(--blue); font-weight: 600; }
+    .replay { display: grid; grid-template-columns: minmax(0,1fr) minmax(280px,.72fr); gap: 15px; align-items: start; }
+    .replay-list { display: grid; gap: 10px; }
+    .replay-item { display: grid; grid-template-columns: 30px 1fr; gap: 12px; padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    .replay-item .mark { width: 26px; height: 26px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+    .replay-item strong { display: block; font-size: 13px; }
+    .replay-item p { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .callout { border-left: 3px solid var(--amber); padding: 3px 0 3px 15px; color: var(--ink); font-size: 13px; line-height: 1.8; }
+    .result-strip { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 14px; }
+    .result-card { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 16px; }
+    .result-card .result-label { color: var(--red); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .result-card h3 { margin: 8px 0 5px; font-size: 14px; }
+    .result-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .verification { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; padding: 13px 15px; border-radius: 10px; background: var(--navy); color: #dce7f0; font-size: 12px; }
+    .verification strong { color: #fff; font-size: 15px; }
+    .verification span { color: #a9bfce; }
+    .swot-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+    .swot { border-top: 3px solid var(--blue); background: var(--surface); border-radius: 10px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px; }
+    .swot:nth-child(2) { border-top-color: var(--amber); }
+    .swot:nth-child(3) { border-top-color: var(--teal); }
+    .swot:nth-child(4) { border-top-color: var(--red); }
+    .swot b { display: block; font-size: 12px; }
+    .swot p { margin: 7px 0 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .fit-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+    .fit-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+    .fit-card .fit-label { color: var(--blue); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .fit-card h3 { margin: 8px 0 5px; font-size: 13px; }
+    .fit-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .source-note { margin-top: 14px; color: var(--muted); font-size: 10px; line-height: 1.65; }
+    .source-note a { color: var(--blue); text-decoration: none; border-bottom: 1px solid #b7d1dc; }
+    .toast { position: fixed; right: 26px; bottom: 24px; background: var(--navy); color: #fff; padding: 11px 14px; border-radius: 9px; font-size: 12px; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transform: translateY(8px); transition: .2s ease; z-index: 20; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .small-note { color: var(--muted); font-size: 11px; line-height: 1.65; }
+    @media (max-width: 980px) {
+      .rail { width: 204px; }
+      .content { padding: 26px 22px; }
+      .grid-2, .board, .rule-layout, .supplier-layout, .replay { grid-template-columns: 1fr; }
+      .rule-detail, .score { position: static; }
+    }
+    @media (max-width: 720px) {
+      .app { display: block; }
+      .rail { width: 100%; padding: 14px 15px; gap: 12px; }
+      .brand { padding: 0; }
+      .rail-label, .scope { display: none; }
+      .nav { display: flex; overflow-x: auto; padding-bottom: 2px; }
+      .nav button { width: auto; white-space: nowrap; padding: 8px 10px; }
+      .topbar { padding: 0 17px; height: 56px; }
+      .author { display: none; }
+      .content { padding: 22px 15px 35px; }
+      .hero-main { padding: 28px 23px; }
+      .hero-foot { padding: 14px 23px; align-items: flex-start; flex-direction: column; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .five-questions { grid-template-columns: repeat(2, 1fr); }
+      .finding { grid-template-columns: 31px 1fr; }
+      .finding-action { grid-column: 2; border-left: 0; border-top: 1px solid var(--line); padding: 9px 0 0; min-width: 0; }
+      .rule-grid { grid-template-columns: 1fr; }
+      .table-wrap { overflow-x: auto; }
+      .matrix { min-width: 590px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="rail">
+      <div class="brand">
+        <div class="brand-mark">BM</div>
+        <div><strong>百迈科法务部</strong><span>合同与供应商风险工作台</span></div>
+      </div>
+      <div class="rail-label">Legal operations / 01</div>
+      <nav class="nav" aria-label="项目导航">
+        <button class="active" data-view-target="overview"><span class="nav-index">01</span>项目概览</button>
+        <button data-view-target="review"><span class="nav-index">02</span>合同审查台</button>
+        <button data-view-target="clauses"><span class="nav-index">03</span>37条规则库</button>
+        <button data-view-target="supplier"><span class="nav-index">04</span>供应商准入</button>
+        <button data-view-target="replay"><span class="nav-index">05</span>运行复盘</button>
+      </nav>
+      <div class="scope">
+        <h3>实习生权限边界</h3>
+        <p>本原型只做信息整理、风险初筛、证据留痕与流转提醒。</p>
+        <ul><li>不替代法务负责人定稿</li><li>不直接作出准入结论</li><li>不自动发送外部文件</li></ul>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb">法务工作台 / <strong>合同生命周期</strong> / 供应商准入</div>
+        <div class="top-actions"><a class="btn" href="../index.html">← 作品集</a><span class="env">内部工作台 · 2026 Q1</span><span class="author">法务部 · 2026.01—2026.03</span></div>
+      </header>
+      <div class="content">
+        <section class="view active" data-view="overview">
+          <div class="hero">
+            <div class="hero-main">
+              <div class="eyebrow">海南百迈科医疗科技股份有限公司 · 法务部</div>
+              <h1>合同不只审条款，先把风险拦在流转入口。</h1>
+              <p class="lead">把经销、采购、技术服务和保密合同里反复出现的风险，沉淀成一套能被业务看懂、能被法务复核、能留下证据的工作台。</p>
+              <div class="hero-meta"><span><i class="dot"></i>医疗器械与多肽制药设备</span><span><i class="dot"></i>经销模式与集采场景</span><span><i class="dot"></i>合同审查、合规检查、用印归档</span></div>
+            </div>
+            <div class="hero-foot"><span>工作台：<strong>合同全生命周期审查与供应商准入风险清单</strong></span><span>版本 1.0 · 内部流转</span></div>
+          </div>
+          <div class="metrics">
+            <div class="metric"><span class="num">37</span><span class="label">条款风险规则，覆盖 4 类合同</span></div>
+            <div class="metric"><span class="num">16</span><span class="label">项供应商准入评分项</span></div>
+            <div class="metric"><span class="num">4</span><span class="label">项一票否决红线</span></div>
+            <div class="metric"><span class="num">2</span><span class="label">份合成样本，保留人工复核</span></div>
+          </div>
+          <div class="section-head"><div><div class="eyebrow">Project map</div><h2>从法务收到合同，到业务拿到下一步</h2></div><p>四个交付件，串起一次完整的内部流转</p></div>
+          <div class="grid-2">
+            <div class="panel">
+              <div class="flow">
+                <div class="flow-step"><div class="flow-num">01</div><div><strong>五问审查</strong><span>资质、授权、价格结算、质量召回、违约退出，先把合同拆成可检查的问题。</span></div></div>
+                <div class="flow-step"><div class="flow-num">02</div><div><strong>规则库初筛</strong><span>经销 10 条、采购 9 条、技术服务 9 条、保密 9 条，标注依据与处置动作。</span></div></div>
+                <div class="flow-step"><div class="flow-num">03</div><div><strong>供应商准入</strong><span>16 项 100 分，4 项一票否决；先判能不能进，再谈评分高低。</span></div></div>
+                <div class="flow-step"><div class="flow-num">04</div><div><strong>审批用印留痕</strong><span>把法务意见、业务确认、质量复核和用印归档放进同一条证据链。</span></div></div>
+              </div>
+            </div>
+            <div class="panel soft-blue">
+              <p class="quote">“先把重复出现的风险整理成可复用的检查入口，再把需要判断的事项交回对应责任人。”<small>工作原则 · 初筛提醒不替代法务定稿</small></p>
+            </div>
+          </div>
+          <div class="section-head"><div><div class="eyebrow">Deliverables</div><h2>能带走的四份工作成果</h2></div><p>每一份都能回到实习中的具体工作</p></div>
+          <div class="grid-3">
+            <div class="panel deliverable"><span class="tag">01 / 审查方法</span><h3>合同五问卡</h3><p>把医疗器械经销和集采合同里的高频漏项，翻译成业务也能参与核对的五个问题。</p></div>
+            <div class="panel deliverable"><span class="tag">02 / 规则资产</span><h3>37 条风险规则</h3><p>每条规则包含触发点、证据位置、建议动作和需升级的责任人，不只给一句“有风险”。</p></div>
+            <div class="panel deliverable"><span class="tag">03 / 准入工具</span><h3>16 项供应商评分</h3><p>把资格、质量、交付、结算与廉洁风险分开，避免用总分掩盖一票否决事项。</p></div>
+          </div>
+          <div class="section-head"><div><div class="eyebrow">Outcome / problem solved</div><h2>成果不是“做了页面”，而是解决了三个卡点</h2></div><p>把工作量翻译成可复核的业务结果</p></div>
+          <div class="result-strip">
+            <div class="result-card"><span class="result-label">原问题 01</span><h3>合同审查容易漏项</h3><p>用五问和 37 条规则把“资质、授权、召回、退出”等高频漏项前置，审查意见从散点批注变成有依据、有动作的清单。</p></div>
+            <div class="result-card"><span class="result-label">原问题 02</span><h3>总分可能掩盖底线</h3><p>把 4 项红线从 100 分里独立出来：哪怕总分高，资质、授权、质量召回或廉洁筛查不过，也只能暂缓并补证。</p></div>
+            <div class="result-card"><span class="result-label">原问题 03</span><h3>审批与归档难追溯</h3><p>用审批用印矩阵把业务确认、法务复核、质量意见、终稿版本和用印登记串起来，减少“谁确认过”说不清。</p></div>
+          </div>
+          <div class="verification"><strong>自测记录</strong><span>14 个风险点 · 命中 10 · 漏报 4 · 误报 2</span><span>样本只有 14 个，只能说明规则能不能用，不代表审查准确率</span><span>定位：初筛与复核清单，不替代人工定稿</span></div>
+          <div class="section-head"><div><div class="eyebrow">SWOT awareness</div><h2>把项目放回真实组织里看</h2></div><p>优势要能落地，限制要提前说</p></div>
+          <div class="swot-grid">
+            <div class="swot"><b>Strength · 优势</b><p>贴着百迈科已有的合同审查、合规检查、用印归档工作做，交付件能直接被法务台账和面谈流程接住。</p></div>
+            <div class="swot"><b>Weakness · 短板</b><p>样本是合成标注，规则还没有在真实历史合同上持续回测；当前只作为初筛清单，不能替代人工判断。</p></div>
+            <div class="swot"><b>Opportunity · 机会</b><p>下一步可把规则命中、供应商整改和合同到期提醒接入现有台账，形成“审查—履约—复评”闭环。</p></div>
+            <div class="swot"><b>Threat · 风险</b><p>医疗器械质量要求、集采政策和授权状态会变化；漏报比误报更危险，因此规则必须保留升级口和人工复核。</p></div>
+          </div>
+          <div class="section-head"><div><div class="eyebrow">Business context</div><h2>为什么这套工作流贴合百迈科的业务场景</h2></div><p>把产品、供应链和合同流转放在同一条线上</p></div>
+          <div class="panel soft-blue"><p>百迈科公开介绍的主业是先进医疗器械及多肽制药设备的研发和生产，医疗器械板块覆盖外科缝线、介入栓塞和医用胶等领域。这样的业务对法务支持的要求，不只是“看合同有没有错别字”，而是要看授权、质量责任、批次追溯、召回和供应商资料能不能支撑产品全生命周期。</p></div>
+          <div class="fit-grid" style="margin-top:12px"><div class="fit-card"><span class="fit-label">Business sense</span><h3>懂医疗器械业务</h3><p>把产品、经销、集采和质量召回放在同一条链上，体现你能理解法务意见会如何影响生产和销售。</p></div><div class="fit-card"><span class="fit-label">Legal execution</span><h3>能把风险写成动作</h3><p>每个发现都落到证据位置、建议修改和责任部门，不停在“存在风险”的抽象判断。</p></div><div class="fit-card"><span class="fit-label">Cross-functional</span><h3>能和业务协作</h3><p>用审批用印矩阵把法务、质量、财务、供应链的接口讲清，体现沟通和推进意识。</p></div><div class="fit-card"><span class="fit-label">Data discipline</span><h3>会用数据复盘</h3><p>用规则测试记录命中、漏报和误报，承认不足并提出下一轮回测方向，体现严谨而不夸大。</p></div></div>
+          <p class="source-note">业务口径：医疗器械合同审查、供应商准入、质量责任和用印归档；数据为内部工作流合成样本。</p>
+        </section>
+
+        <section class="view" data-view="review">
+          <div class="eyebrow">02 / Contract review desk</div>
+          <h2>合同审查台</h2>
+          <p class="lead">选择一份合成样本，查看五问审查、风险证据和下一步流转。这里展示的是“初审工作台”，不是最终审批页面。</p>
+          <div class="toolbar"><span class="hint">样本范围：2 份；所有结论均需由法务负责人和业务条线复核</span><button class="btn primary" id="generateReview">生成待沟通清单</button></div>
+          <div class="board">
+            <div class="list" id="contractList"></div>
+            <div class="panel detail" id="contractDetail"></div>
+          </div>
+        </section>
+
+        <section class="view" data-view="clauses">
+          <div class="eyebrow">03 / Rule library</div>
+          <h2>37 条条款风险规则</h2>
+          <p class="lead">先让规则告诉我“应该看哪里”，再由人判断具体交易背景。网页展示 12 条代表性规则，完整口径保留为 37 条。</p>
+          <div class="rule-toolbar"><select id="ruleFilter" aria-label="按合同类型筛选"><option value="all">全部合同类型</option><option value="经销">经销合同</option><option value="采购">采购合同</option><option value="技术服务">技术服务合同</option><option value="保密">保密协议</option></select><span class="hint" id="ruleCount"></span></div>
+          <div class="panel" style="margin-bottom:16px">
+            <div class="detail-head" style="margin-bottom:10px"><div><h3>拿一段合同文字试一下</h3><p>粘贴条款片段，看命中了哪几条规则。匹配只在浏览器本地跑，不联网、不上传。</p></div></div>
+            <textarea id="pasteBox" style="width:100%;min-height:92px;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12px;line-height:1.7;font-family:inherit;background:#fbfcfd;resize:vertical" placeholder="例：乙方在授权区域内经销甲方产品，价格可按集采政策调整；质量召回由乙方配合，费用另行协商……"></textarea>
+            <div class="rule-toolbar" style="margin:10px 0 0"><button class="btn primary" id="matchRules">匹配规则</button><button class="btn" id="clearPaste">清空</button><span class="hint" id="matchCount">还没匹配</span></div>
+            <div id="matchResult" style="display:grid;gap:8px;margin-top:12px"></div>
+          </div>
+          <div class="rule-layout"><div class="rule-grid" id="ruleGrid"></div><div class="panel rule-detail" id="ruleDetail"></div></div>
+        </section>
+
+        <section class="view" data-view="supplier">
+          <div class="eyebrow">04 / Supplier admission</div>
+          <h2>供应商准入评分</h2>
+          <p class="lead">把供应商准入从“凭经验问一遍”变成“材料、分值、红线分开留痕”。一票否决项独立于总分，避免分数把底线冲掉。</p>
+          <div class="supplier-layout">
+            <div class="panel"><div class="detail-head"><div><h3>样本供应商 A · 医疗器械经销</h3><p>准入清单 · 16 项满分 100 分</p></div><span class="status mid">待业务补证</span></div><div class="supplier-list" id="supplierList"></div></div>
+            <div class="panel score"><div class="eyebrow">Admission gate</div><h3>准入判断</h3><div class="score-value"><strong id="scoreValue">0</strong><span>/ 100 分</span></div><div class="progress"><span id="scoreBar" style="width:0%"></span></div><div class="score-meta"><span>已通过 <b id="passedCount">0</b> / 16 项</span><span>红线命中 <b id="vetoCount">0</b> / 4 项</span></div><div class="decision" id="decisionBox">正在载入样本状态……</div><p class="small-note" style="margin-top:14px">实习生动作：核对材料、记录缺口、整理升级事项。准入、放行和谈判底线由授权人员决定。</p></div>
+          </div>
+          <div class="section-head"><div><div class="eyebrow">Approval matrix</div><h2>审批用印矩阵</h2></div><p>让“谁看过、谁确认、谁用印”对得上</p></div>
+          <div class="panel table-wrap"><table class="matrix"><thead><tr><th>阶段</th><th>业务责任</th><th>专业复核</th><th>留痕材料</th><th>实习生可做</th></tr></thead><tbody><tr><td class="step">01 需求发起</td><td>业务部门提交交易背景</td><td>法务初筛合同类型</td><td>需求单、对方主体资料</td><td>检查材料完整性</td></tr><tr><td class="step">02 条款审查</td><td>业务确认商业条件</td><td>法务、质量按条款复核</td><td>红线清单、修改稿、意见记录</td><td>标注风险、整理修改对照</td></tr><tr><td class="step">03 例外升级</td><td>业务说明不可替代原因</td><td>部门负责人确认风险接受</td><td>例外说明、授权依据</td><td>准备升级包，不作决定</td></tr><tr><td class="step">04 用印归档</td><td>发起审批与签署</td><td>法务确认版本一致</td><td>终稿、审批记录、用印登记</td><td>核对版本、维护台账</td></tr></tbody></table></div>
+        </section>
+
+        <section class="view" data-view="replay">
+          <div class="eyebrow">05 / Operating review</div>
+          <h2>运行复盘</h2>
+          <p class="lead">记录这套工作流的设计依据、验证结果和下一轮迭代方向，便于团队复用和持续修订。</p>
+          <div class="replay">
+            <div class="replay-list">
+              <div class="replay-item"><div class="mark">01</div><div><strong>为什么从“合同五问”开始？</strong><p>百迈科业务既有医疗器械经销，也有集采、设备和技术服务。合同类型不同，但资质授权、价格结算、质量召回和违约退出会反复出现。我先抽出共性问题，再保留合同类型差异。</p></div></div>
+              <div class="replay-item"><div class="mark">02</div><div><strong>你做的不是自动审合同，价值在哪里？</strong><p>规则只负责提醒我不要漏看、帮我把依据和证据位置写清；是否构成风险、是否接受例外，仍然由法务负责人结合交易背景判断。这样更符合实习生权限，也更能沉淀团队资产。</p></div></div>
+              <div class="replay-item"><div class="mark">03</div><div><strong>怎么验证它不是“看起来很专业”？</strong><p>用 2 份合成样本、14 个风险点做自测：命中 10 个、漏报 4 个、误报 2 个。样本量太小，这个结果只能说明规则能不能用，谈不上准确率；漏掉的 4 个正好是下一版要补的口子，我把它们单独记了下来。</p></div></div>
+              <div class="replay-item"><div class="mark">04</div><div><strong>本轮工作沉淀了什么？</strong><p>五问卡、37 条规则库、16 项准入表、审批用印矩阵和合同台账模板。工作台把这些交付件串成一条可复用的内部流转。</p></div></div>
+            </div>
+            <div class="panel soft-amber"><h3>一句话收束</h3><p class="callout">我把在实习中反复做的合同审查、合规问题清单和用印归档，整理成一条“先识别、再复核、留证据、可追溯”的工作流。</p><h3 style="margin-top:23px">主动承认的限制</h3><p>样本数据经过合成标注；规则库不是法律意见库；页面不连接真实合同、不替代审批系统，也没有把 AI 放在决策位置。</p></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const contracts = [
+      { id: 'BM-D-026', title: '经销合同 · 手术缝线', type: '医疗器械经销', status: '高关注', statusClass: 'high', owner: '业务一部', next: '法务负责人 + 质量部复核', questions: [['资质', '待补证'], ['授权', '需核对'], ['价格结算', '有条件'], ['质量召回', '待补强'], ['违约退出', '可接受']], findings: [{ title: '经销授权链条未闭合', detail: '合同写了区域经销，但未附厂家授权有效期和区域范围；若授权先于合同到期，后续履约会出现主体风险。', action: '补授权书与有效期，并将其列为附件' }, { title: '质量召回责任未与信息时限绑定', detail: '只写“配合召回”，没有写通知时限、批次追溯和费用承担，医疗器械场景下难以执行。', action: '补 24 小时通知、批次清单和费用分担' }, { title: '集采价格调整缺少触发条件', detail: '价格表可变更，但没有明确集采政策变化、税率变化或物料成本变动的触发证据。', action: '增加调价触发、书面确认和生效日规则' }] },
+      { id: 'BM-P-014', title: '采购合同 · 止血材料', type: '医疗器械采购', status: '中关注', statusClass: 'mid', owner: '供应链部', next: '业务确认交付条件 + 财务复核结算', questions: [['资质', '已核对'], ['授权', '已核对'], ['价格结算', '需确认'], ['质量召回', '有条件'], ['违约退出', '需补充']], findings: [{ title: '验收标准没有落到可操作指标', detail: '合同引用了“符合质量要求”，但没有列明批号、外观、灭菌或随货文件的验收口径。', action: '补验收项目、异议期和不合格处置' }, { title: '付款节点与验收证据脱节', detail: '付款以收票为主，没有把验收记录和批次文件作为付款前置材料。', action: '将验收单与合格批次文件纳入结算包' }] }
+    ];
+    const rules = [
+      { code: 'D-01', type: '经销', title: '授权范围与合同区域一致', trigger: '合同约定区域大于授权书区域，或授权有效期不足覆盖履约期。', basis: '主体资质 / 授权书 / 区域条款', action: '补授权或缩小区域，升级业务负责人确认。' },
+      { code: 'D-02', type: '经销', title: '集采价格调整有证据入口', trigger: '价格可单方调整，但未写触发条件、通知方式和生效日。', basis: '价格表 / 集采政策 / 变更条款', action: '增加触发证据和书面确认，避免口头调价。' },
+      { code: 'D-03', type: '经销', title: '推广行为责任边界清楚', trigger: '推广、宣传、学术活动由经销商执行，但合同未分配合规责任。', basis: '推广约定 / 费用承担 / 反商业贿赂条款', action: '明确禁止事项、审批要求和留痕材料。' },
+      { code: 'P-01', type: '采购', title: '验收标准能被仓库执行', trigger: '只写“符合标准”，没有批号、随货资料或异议期。', basis: '技术要求 / 质量协议 / 验收单', action: '补充可核验指标和不合格处置路径。' },
+      { code: 'P-02', type: '采购', title: '付款与验收证据绑定', trigger: '付款节点没有绑定验收单、发票和批次追溯文件。', basis: '付款条款 / 验收记录 / 发票要求', action: '将资料齐套设为结算前置条件。' },
+      { code: 'P-03', type: '采购', title: '召回费用承担可执行', trigger: '质量责任只写“负责处理”，未写检测、退换、运输和通知费用。', basis: '质量责任 / 召回流程 / 费用条款', action: '拆分费用项并写明先行垫付与追偿。' },
+      { code: 'S-01', type: '技术服务', title: '服务交付有验收节点', trigger: '技术服务按工时结算，但没有成果物、里程碑和验收人。', basis: '服务范围 / 交付物 / 验收记录', action: '用里程碑和成果物替代笼统的“完成服务”。' },
+      { code: 'S-02', type: '技术服务', title: '设备现场安全责任分配', trigger: '服务人员进入生产或仓储场所，但没有写培训、违规和事故处理。', basis: '现场管理制度 / 安全培训 / 责任条款', action: '补入场要求、人员名单和事故报告时限。' },
+      { code: 'S-03', type: '技术服务', title: '服务数据不得无边界留存', trigger: '服务过程中可能接触工艺、客户或设备数据，但保密条款没有删除/返还要求。', basis: '保密条款 / 数据清单 / 终止后义务', action: '列明数据类型、访问权限和终止后处理。' },
+      { code: 'N-01', type: '保密', title: '保密信息定义有边界', trigger: '“一切信息均保密”但没有排除公开信息和合法已知信息。', basis: '保密定义 / 例外情形 / 证明责任', action: '补充排除项，降低后续举证争议。' },
+      { code: 'N-02', type: '保密', title: '保密期限与信息类型匹配', trigger: '所有信息统一期限，未区分商业秘密、个人信息和一般资料。', basis: '信息分级 / 期限 / 终止后义务', action: '按信息类型设置期限，明确返还和销毁。' },
+      { code: 'N-03', type: '保密', title: '违约救济不只写赔偿', trigger: '泄密只约定赔偿，未写停止使用、返还销毁和协助取证。', basis: '违约责任 / 禁止令风险 / 证据留存', action: '补充行为救济和证据配合义务。' }
+    ];
+    const supplierItems = [
+      ['医疗器械生产/经营资质有效', 10, true, '证照、许可范围、有效期', true], ['品牌或厂家授权链完整', 10, true, '授权书、区域和期限', true], ['质量追溯与召回响应机制', 10, true, '批次、召回联系人、时限', false], ['重大违法/失信/廉洁红线筛查', 10, true, '公开信息与承诺函', true], ['注册证或产品合规资料齐全', 7, false, '注册证、备案或合规说明', true], ['近两年履约与客诉记录', 6, false, '同类项目、客诉与处理', true], ['交付能力与备货计划', 6, false, '库存、产能、交付承诺', true], ['关键人员与服务能力', 5, false, '人员证书、服务方案', true], ['质量协议可签署', 6, false, '质量责任、变更和召回', false], ['发票及税务信息一致', 5, false, '开票信息、税务登记', true], ['价格与结算条件可核对', 6, false, '报价、付款、对账机制', true], ['数据和保密承诺可接受', 5, false, '数据范围、保密期限', true], ['反商业贿赂承诺与培训记录', 5, false, '承诺函、培训或制度', false], ['保险与事故处理能力', 4, false, '责任保险、应急联系人', true], ['合同签署和用印资料完整', 5, false, '主体、授权、印章样本', true], ['持续评价与退出机制可执行', 5, false, '年度评价、整改、退出', false]
+    ];
+    const state = { contract: 0, rule: 0 };
+    const $ = (id) => document.getElementById(id);
+    function showToast(text) { const t = $('toast'); t.textContent = text; t.classList.add('show'); window.clearTimeout(showToast.timer); showToast.timer = window.setTimeout(() => t.classList.remove('show'), 2200); }
+    function renderContractList() { $('contractList').innerHTML = '<div class="list-head">合成合同样本 / 点击查看</div>' + contracts.map((c, i) => `<button class="list-item ${i === state.contract ? 'selected' : ''}" data-contract="${i}"><span class="status ${c.statusClass}">${c.status}</span><strong>${c.title}</strong><span class="sub">${c.id} · ${c.owner}</span></button>`).join(''); document.querySelectorAll('[data-contract]').forEach(btn => btn.addEventListener('click', () => { state.contract = Number(btn.dataset.contract); renderContractList(); renderContractDetail(); })); }
+    function renderContractDetail() { const c = contracts[state.contract]; $('contractDetail').innerHTML = `<div class="detail-head"><div><h2>${c.title}</h2><p>${c.id} · 责任条线：${c.owner} · 下一步：${c.next}</p></div><span class="status ${c.statusClass}">${c.status}</span></div><div class="panel soft-blue" style="padding:14px 16px"><strong style="font-size:12px">初审结论</strong><p style="margin:4px 0 0;font-size:12px">建议带着证据包进入下一轮复核：先补授权与质量责任，再确认价格变更和结算前置材料。</p></div><div class="five-questions">${c.questions.map((q, i) => `<div class="question"><span class="qno">Q${i + 1}</span><strong>${q[0]}</strong><span>${q[1]}</span></div>`).join('')}</div><h3>风险发现与处置建议</h3>${c.findings.map((f, i) => `<div class="finding"><div class="finding-no">${i + 1}</div><div><strong>${f.title}</strong><p>${f.detail}</p></div><div class="finding-action"><span>建议动作</span><strong>${f.action}</strong></div></div>`).join('')}`; }
+    function renderRules() { const filter = $('ruleFilter').value; const shown = rules.filter(r => filter === 'all' || r.type === filter); $('ruleCount').textContent = `展示 ${shown.length} 条代表性规则 · 完整规则库口径 37 条`; $('ruleGrid').innerHTML = shown.map((r) => `<div class="rule ${rules.indexOf(r) === state.rule ? 'selected' : ''}" data-rule="${rules.indexOf(r)}"><div class="rule-top"><code>${r.code}</code><span class="status ${r.type === '经销' ? 'ok' : r.type === '采购' ? 'mid' : 'high'}">${r.type}</span></div><strong>${r.title}</strong><p>${r.trigger}</p></div>`).join(''); document.querySelectorAll('[data-rule]').forEach(el => el.addEventListener('click', () => { state.rule = Number(el.dataset.rule); renderRules(); renderRuleDetail(); })); }
+    function renderRuleDetail() { const r = rules[state.rule]; $('ruleDetail').innerHTML = `<div class="eyebrow">Selected rule</div><h3 style="margin-top:8px">${r.code} · ${r.title}</h3><div class="key"><span>触发点</span><strong>${r.trigger}</strong></div><div class="key"><span>核对依据</span><strong>${r.basis}</strong></div><div class="key"><span>建议动作</span><strong>${r.action}</strong></div><p class="small-note" style="margin:14px 0 0">规则只把审查视线拉到正确位置；最终判断仍需回到合同原文、交易背景和授权边界。</p>`; }
+    function renderSupplier() { $('supplierList').innerHTML = supplierItems.map((item, i) => `<label class="supplier-row"><input type="checkbox" data-supplier="${i}" ${item[4] ? 'checked' : ''}><span><strong>${i + 1}. ${item[0]}</strong><span>${item[2] ? '<b class="veto">一票否决项</b> · ' : ''}${item[3]}</span></span><b>${item[1]}分</b></label>`).join(''); document.querySelectorAll('[data-supplier]').forEach(el => el.addEventListener('change', updateSupplier)); updateSupplier(); }
+    function updateSupplier() { let score = 0, passed = 0, veto = 0; document.querySelectorAll('[data-supplier]').forEach((el, i) => { if (el.checked) { score += supplierItems[i][1]; passed++; } if (el.checked && supplierItems[i][2] === false) { return; } if (!el.checked && supplierItems[i][2]) veto++; }); $('scoreValue').textContent = score; $('scoreBar').style.width = `${score}%`; $('passedCount').textContent = passed; $('vetoCount').textContent = veto; const box = $('decisionBox'); if (veto > 0) { box.className = 'decision warn'; box.textContent = `暂缓准入：${veto} 项一票否决资料未通过，先补齐材料并升级复核。`; } else if (score >= 80) { box.className = 'decision'; box.textContent = '建议进入条件准入复核：总分达到阈值，但仍需确认质量协议和合同版本。'; } else { box.className = 'decision warn'; box.textContent = '材料未齐：总分暂未达到条件准入参考线，建议列出缺口而不是直接否定供应商。'; } }
+    const ruleKeywords = {
+      'D-01': ['授权', '区域', '经销', '有效期'],
+      'D-02': ['调价', '价格', '集采', '生效'],
+      'D-03': ['推广', '宣传', '学术', '费用'],
+      'P-01': ['验收', '标准', '批号', '随货'],
+      'P-02': ['付款', '发票', '结算', '验收'],
+      'P-03': ['召回', '质量', '费用', '退换'],
+      'S-01': ['技术服务', '验收', '成果', '里程碑'],
+      'S-02': ['现场', '安全', '培训', '事故'],
+      'S-03': ['数据', '保密', '删除', '返还'],
+      'N-01': ['保密', '信息', '公开', '例外'],
+      'N-02': ['期限', '保密', '返还', '销毁'],
+      'N-03': ['违约', '赔偿', '销毁', '取证']
+    };
+    function matchPaste() {
+      const text = ($('pasteBox').value || '').replace(/\s+/g, '');
+      if (!text) { $('matchCount').textContent = '请先粘贴一段合同文字'; $('matchResult').innerHTML = ''; return; }
+      const hits = rules.map(r => { const kws = ruleKeywords[r.code] || []; return { r, hit: kws.filter(k => text.includes(k)) }; })
+        .filter(x => x.hit.length)
+        .sort((a, b) => b.hit.length - a.hit.length);
+      $('matchCount').textContent = hits.length ? `命中 ${hits.length} 条规则 · 按命中关键词多少排序` : '没有命中：这段文字可能没写到这些高频漏项，也可能是规则口径的盲区';
+      $('matchResult').innerHTML = hits.map(({ r, hit }) => `<div class="panel soft-blue" style="padding:13px 15px"><div class="rule-top"><code>${r.code}</code><span class="status ${r.type === '经销' ? 'ok' : r.type === '采购' ? 'mid' : 'high'}">${r.type}</span></div><strong style="display:block;margin:6px 0 4px;font-size:13px">${r.title}</strong><p style="margin:0;font-size:12px;color:var(--muted)">命中关键词：${hit.join('、')} · 建议动作：${r.action}</p></div>`).join('');
+    }
+    $('matchRules').addEventListener('click', () => { matchPaste(); showToast('已按关键词匹配 · 结论仍需人工判断'); });
+    $('clearPaste').addEventListener('click', () => { $('pasteBox').value = ''; $('matchResult').innerHTML = ''; $('matchCount').textContent = '还没匹配'; });
+    document.querySelectorAll('[data-view-target]').forEach(btn => btn.addEventListener('click', () => { const target = btn.dataset.viewTarget; document.querySelectorAll('[data-view-target]').forEach(b => b.classList.toggle('active', b === btn)); document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.dataset.view === target)); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+    $('generateReview').addEventListener('click', () => showToast('待沟通清单已生成：授权、召回、价格结算')); $('ruleFilter').addEventListener('change', renderRules);
+    renderContractList(); renderContractDetail(); renderRules(); renderRuleDetail(); renderSupplier();
+  </script>
+</body>
+</html>
