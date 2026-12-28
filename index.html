@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>何镇杰｜法务实习作品集</title>
-<meta name="description" content="何镇杰，西南民族大学法学院 2027 届。两套法务实习工作台（合同风险审查、内控整改闭环）与三份新就业形态劳动者权益调研成果。">
+<meta name="description" content="何镇杰，西南民族大学法学院 2027 届。两套法务实习工作台（合同风险审查、内控整改闭环）、三份新就业形态劳动者权益调研成果，以及在校获奖证书与国家级大创结题记录。">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>
   @font-face{font-family:"Noto Serif SC P";src:url("assets/fonts/serif-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
@@ -75,7 +75,7 @@
   .dossier-list a:hover{border-bottom-color:var(--seal);color:var(--seal)}
 
   /* ---------- 目录 ---------- */
-  .toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin-top:54px}
+  .toc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;margin-top:54px}
   .toc a{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:baseline;border-top:2px solid var(--ink);padding:14px 4px 16px 0;transition:.18s}
   .toc a:hover{background:rgba(251,248,239,.7);padding-left:8px}
   .toc span{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--seal)}
@@ -135,6 +135,33 @@
   .xp-item p{font-size:13px;color:var(--ink2);line-height:1.82}
   .xp-logo{height:24px;width:auto;justify-self:end;margin-top:4px;opacity:.95}
 
+  /* ---------- 荣誉与证书 ---------- */
+  .honors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}
+  .honor{display:flex;flex-direction:column}
+  .honor-shot{position:relative;display:block;width:100%;aspect-ratio:4/3;padding:0;background:#fff;border:1px solid #cfc7b3;overflow:hidden;box-shadow:5px 5px 0 #e2d8be;cursor:zoom-in;transition:transform .2s ease,box-shadow .2s ease}
+  .honor-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .35s ease}
+  .honor-shot:hover{transform:translateY(-3px);box-shadow:0 16px 28px -14px rgba(29,40,34,.38)}
+  .honor-shot:hover img{transform:scale(1.035)}
+  .honor-shot::after{content:"放大";position:absolute;right:8px;bottom:8px;background:rgba(22,36,31,.8);color:#f4ecd8;font-size:10px;letter-spacing:.1em;padding:2px 6px;opacity:0;transition:opacity .18s}
+  .honor-shot:hover::after{opacity:1}
+  .honor figcaption{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;padding:11px 2px 0;align-items:baseline}
+  .honor-no{font-family:var(--serif);font-size:13px;font-weight:600;color:var(--seal)}
+  .honor figcaption b{font-size:13.5px;letter-spacing:.02em;line-height:1.5}
+  .honor figcaption em{grid-column:2;font-style:normal;font-size:11px;color:var(--muted);line-height:1.65;margin-top:2px}
+
+  /* ---------- 证书大图 ---------- */
+  .lb{position:fixed;inset:0;z-index:50;background:rgba(16,22,19,.92);display:none;align-items:center;justify-content:center;padding:26px 70px}
+  .lb.open{display:flex}
+  .lb-inner{max-width:100%;max-height:100%;display:flex;flex-direction:column;gap:12px;align-items:center}
+  .lb-img{display:block;max-width:100%;max-height:calc(100vh - 128px);width:auto;background:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  .lb-cap{color:#cfc9b8;font-size:12.5px;line-height:1.7;text-align:center;max-width:760px}
+  .lb-cap b{color:#f7f0dc;margin-right:8px;font-family:var(--serif);font-size:14px}
+  .lb-btn{position:fixed;top:50%;transform:translateY(-50%);width:42px;height:42px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(22,36,31,.6);color:#f4ecd8;font-size:22px;line-height:1;display:grid;place-items:center;transition:background .16s}
+  .lb-btn:hover,.lb-close:hover{background:rgba(22,36,31,.95)}
+  .lb-prev{left:22px}
+  .lb-next{right:22px}
+  .lb-close{position:fixed;top:18px;right:22px;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(22,36,31,.6);color:#f4ecd8;font-size:24px;line-height:1;display:grid;place-items:center;transition:background .16s}
+
   /* ---------- 页脚 ---------- */
   .foot{margin-top:74px;border-top:2px solid var(--ink);padding:20px 0 46px;display:grid;grid-template-columns:1fr auto;gap:4px 24px;font-size:12px;color:var(--muted);line-height:1.9}
   .foot b{color:var(--ink);letter-spacing:.05em}
@@ -145,6 +172,7 @@
     .dossier{max-width:432px}
     .projects{grid-template-columns:1fr}
     .toc{grid-template-columns:1fr 1fr;gap:6px 24px}
+    .honors{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
   }
   @media (max-width:760px){
     .wrap,.head-in{padding-left:18px;padding-right:18px}
@@ -170,6 +198,16 @@
     .proj{padding:26px 20px 20px}
     .proj h3{font-size:22px}
     .dossier{padding:18px 16px 14px}
+    .honors{gap:20px 12px}
+    .honor-shot{box-shadow:3px 3px 0 #e2d8be}
+    .honor figcaption b{font-size:12.5px}
+    .honor figcaption em{font-size:10.5px}
+    .lb{padding:16px 12px}
+    .lb-btn{width:36px;height:36px}
+    .lb-prev{left:6px}
+    .lb-next{right:6px}
+    .lb-close{top:10px;right:10px;width:34px;height:34px;font-size:20px}
+    .lb-img{max-height:calc(100vh - 150px)}
   }
 </style>
 </head>
@@ -185,6 +223,7 @@
       <a href="#projects">项目作品</a>
       <a href="#research">调研成果</a>
       <a href="#experience">实习经历</a>
+      <a href="#honors">荣誉证书</a>
     </nav>
     <a class="head-mail" href="mailto:13885632081@163.com">13885632081@163.com</a>
   </div>
@@ -232,6 +271,7 @@
         <a href="#projects"><span>01</span><b>项目作品</b><i>2 套可交互工作台</i></a>
         <a href="#research"><span>02</span><b>调研成果</b><i>2 份报告 · 1 篇论文</i></a>
         <a href="#experience"><span>03</span><b>实习经历</b><i>6 段，其中 2 段企业实习</i></a>
+        <a href="#honors"><span>04</span><b>荣誉与证书</b><i>7 张证书 · 1 份大创结题</i></a>
       </nav>
     </section>
 
@@ -253,7 +293,7 @@
           </div>
           <p class="proj-org">海南百迈科医疗科技股份有限公司 · 法务部 · 2026.01—2026.03</p>
           <h3>医疗器械合同风险审查工作台</h3>
-          <p class="proj-desc">把经销、采购、技术服务、保密四类合同拆成五个固定问题（资质、授权、价格结算、质量召回、违约退出），整理出 37 条风险规则和 16 项供应商准入评分。每条规则写明去哪找证据、建议怎么改、找谁升级。</p>
+          <p class="proj-desc">实习时审经销、采购、技术服务、保密四类合同 30 余份，出检索报告 10 余份、合规问题清单 15 项并跟踪整改。后来把这四类合同拆成五个固定问题（资质、授权、价格结算、质量召回、违约退出），整理出 37 条风险规则和 16 项供应商准入评分。每条规则写明去哪找证据、建议怎么改、找谁升级。</p>
           <dl class="proj-nums">
             <div><dt>37</dt><dd>条风险规则</dd></div>
             <div><dt>16</dt><dd>项准入评分</dd></div>
@@ -269,7 +309,7 @@
           </div>
           <p class="proj-org">中英人寿保险有限公司总公司 · 法律合规部 · 2026.10—2027.01</p>
           <h3>保险公司内控整改闭环工作台</h3>
-          <p class="proj-desc">制度审查往前多走一步：有没有依据、权限清不清、流程能不能执行、做完有没有留痕。整改销项要同时交动作证据和效果证据，缺一样就退回。页面里有五维审查、30 项条线巡检、8 个 KRI 和 5 个整改案例。</p>
+          <p class="proj-desc">实习时按依据、权限、一致性、可执行性、留痕五个维度初审制度流程 20 余份，出书面意见 30 余条，参与 RCSA 自评估和 KRI 监测 20 余项。工作台把制度审查往前多走一步：整改销项要同时交动作证据和效果证据，缺一样就退回。页面里有五维审查、30 项条线巡检、8 个 KRI 和 5 个整改案例。</p>
           <dl class="proj-nums">
             <div><dt>5</dt><dd>维制度审查</dd></div>
             <div><dt>30</dt><dd>项条线巡检</dd></div>
@@ -286,7 +326,7 @@
         <div class="sec-no">02</div>
         <div>
           <h2>调研成果</h2>
-          <p>两份团队调查报告和一篇论文。我负责访谈提纲设计与执行，参与完成 101 个访谈、525 份问卷和 12 家单位座谈；大创项目里负责 1837 份裁判文书的分类编码。</p>
+          <p>两份团队调查报告和一篇论文。我负责访谈提纲设计与执行，参与完成 101 个访谈、525 份问卷和 12 家单位座谈；在国家级大创项目《新就业形态劳动者休息权法治保障实证研究》里负责 1837 份裁判文书的分类编码，项目已通过结题。</p>
         </div>
       </header>
 
@@ -388,15 +428,141 @@
       </ol>
     </section>
 
+    <!-- 04 荣誉与证书 -->
+    <section class="sec" id="honors">
+      <header class="sec-head">
+        <div class="sec-no">04</div>
+        <div>
+          <h2>荣誉与证书</h2>
+          <p>挑战杯国赛三等奖、省赛特等奖，正大杯校赛银奖，国家级大创结题，再加几张在校期间的获奖证书。</p>
+        </div>
+      </header>
+
+      <div class="honors" id="honorGrid">
+        <figure class="honor">
+          <button class="honor-shot" type="button" data-honor="0" aria-label="查看大图：挑战杯国赛三等奖">
+            <img src="assets/honors/01-challenge-cup-national.jpg" alt="第十九届挑战杯全国大学生课外学术科技作品竞赛三等奖获奖证书" loading="lazy" width="1238" height="860">
+          </button>
+          <figcaption><span class="honor-no">01</span><b>挑战杯国赛三等奖</b><em>第十九届“挑战杯”全国大学生课外学术科技作品竞赛 · 2025.11</em></figcaption>
+        </figure>
+
+        <figure class="honor">
+          <button class="honor-shot" type="button" data-honor="1" aria-label="查看大图：挑战杯四川省特等奖">
+            <img src="assets/honors/02-challenge-cup-sichuan.jpg" alt="第十八届挑战杯四川省大学生课外学术科技作品竞赛特等奖获奖证书" loading="lazy" width="1400" height="1065">
+          </button>
+          <figcaption><span class="honor-no">02</span><b>挑战杯省赛特等奖</b><em>第十八届“挑战杯”四川省大学生课外学术科技作品竞赛 · 2025.05</em></figcaption>
+        </figure>
+
+        <figure class="honor">
+          <button class="honor-shot" type="button" data-honor="2" aria-label="查看大图：正大杯校赛银奖">
+            <img src="assets/honors/03-zhengdabei-silver.jpg" alt="正大杯第十五届全国大学生市场调查与分析大赛校赛二等奖银奖证书" loading="lazy" width="1232" height="884">
+          </button>
+          <figcaption><span class="honor-no">03</span><b>正大杯校赛银奖</b><em>“正大杯”第十五届全国大学生市场调查与分析大赛校赛 · 二等奖（银奖）· 2025.04</em></figcaption>
+        </figure>
+
+        <figure class="honor">
+          <button class="honor-shot" type="button" data-honor="3" aria-label="查看大图：国家级大创结题记录">
+            <img src="assets/honors/04-dachuang-project.jpg" alt="国家级大学生创新训练项目新就业形态劳动者休息权法治保障实证研究通过结题的系统记录" loading="lazy" width="1360" height="1020">
+          </button>
+          <figcaption><span class="honor-no">04</span><b>国家级大创结题</b><em>大学生创新训练项目《新就业形态劳动者休息权法治保障实证研究》· 2026.05 通过结题</em></figcaption>
+        </figure>
+
+        <figure class="honor">
+          <button class="honor-shot" type="button" data-honor="4" aria-label="查看大图：优秀学生干部证书">
+            <img src="assets/honors/05-outstanding-student-leader.jpg" alt="西南民族大学2023至2024学年优秀学生干部荣誉证书" loading="lazy" width="1400" height="892">
+          </button>
+          <figcaption><span class="honor-no">05</span><b>优秀学生干部</b><em>西南民族大学 2023—2024 学年 · 2024.12</em></figcaption>
+        </figure>
+
+        <figure class="honor">
+          <button class="honor-shot" type="button" data-honor="5" aria-label="查看大图：职业规划大赛一等奖证书">
+            <img src="assets/honors/06-career-planning-first.jpg" alt="西南民族大学法学院第三届大学生职业规划大赛成长赛道一等奖证书" loading="lazy" width="1400" height="886">
+          </button>
+          <figcaption><span class="honor-no">06</span><b>职业规划大赛一等奖</b><em>西南民族大学法学院第三届大学生职业规划大赛 · 成长赛道 · 2024.10</em></figcaption>
+        </figure>
+
+        <figure class="honor">
+          <button class="honor-shot" type="button" data-honor="6" aria-label="查看大图：中银杯案例分析优秀奖证书">
+            <img src="assets/honors/07-boc-case-analysis.jpg" alt="西南民族大学法学院2024年中银杯案例分析大赛优秀奖证书" loading="lazy" width="1400" height="850">
+          </button>
+          <figcaption><span class="honor-no">07</span><b>“中银杯”案例分析优秀奖</b><em>西南民族大学法学院 2024 年“中银杯”案例分析大赛 · 2024.05</em></figcaption>
+        </figure>
+
+        <figure class="honor">
+          <button class="honor-shot" type="button" data-honor="7" aria-label="查看大图：模拟法庭最佳书状奖证书">
+            <img src="assets/honors/08-moot-court-best-brief.jpg" alt="西南民族大学2025年发现杯模拟法庭大赛申请书最佳书状奖证书" loading="lazy" width="1400" height="973">
+          </button>
+          <figcaption><span class="honor-no">08</span><b>模拟法庭最佳书状奖</b><em>西南民族大学 2025 年“发现杯”模拟法庭大赛 · 申请书最佳书状奖 · 2025.05</em></figcaption>
+        </figure>
+      </div>
+    </section>
+
     <footer class="foot">
       <div><b>何镇杰</b> · 西南民族大学法学院 2027 届</div>
       <div>2026.12 更新</div>
       <div>138 8563 2081 · 13885632081@163.com</div>
       <div>求职方向：企业法务 / 合规 · 纪检监察 / 内控监督</div>
-      <div class="foot-note">两套工作台为结构演示，数据是合成样本，不含真实合同、客户或公司内部信息；页面里的公司名称与标识仅用于标注实习单位，不代表公司官方发布。三份调研材料为团队成果，署名与分工以原稿和学校记录为准。</div>
+      <div class="foot-note">两套工作台为结构演示，数据是合成样本，不含真实合同、客户或公司内部信息；页面里的公司名称与标识仅用于标注实习单位，不代表公司官方发布。三份调研材料为团队成果，署名与分工以原稿和学校记录为准；荣誉证书与大创记录为原件照片，团队奖项的成员名单以证书原件为准。</div>
     </footer>
 
   </div>
 </main>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="证书大图" aria-hidden="true">
+  <button class="lb-close" id="lbClose" type="button" aria-label="关闭">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="上一张">‹</button>
+  <div class="lb-inner">
+    <img class="lb-img" id="lbImg" alt="">
+    <p class="lb-cap"><b id="lbCapB"></b><span id="lbCapS"></span></p>
+  </div>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="下一张">›</button>
+</div>
+
+<script>
+  const honors = [
+    ['assets/honors/01-challenge-cup-national.jpg', '挑战杯国赛三等奖', '第十九届“挑战杯”全国大学生课外学术科技作品竞赛 · 2025.11 · 全国组委会', '第十九届挑战杯全国大学生课外学术科技作品竞赛三等奖获奖证书'],
+    ['assets/honors/02-challenge-cup-sichuan.jpg', '挑战杯省赛特等奖', '第十八届“挑战杯”四川省大学生课外学术科技作品竞赛 · 2025.05', '第十八届挑战杯四川省大学生课外学术科技作品竞赛特等奖获奖证书'],
+    ['assets/honors/03-zhengdabei-silver.jpg', '正大杯校赛银奖', '“正大杯”第十五届全国大学生市场调查与分析大赛校赛 · 二等奖（银奖）· 2025.04', '正大杯第十五届全国大学生市场调查与分析大赛校赛二等奖银奖证书'],
+    ['assets/honors/04-dachuang-project.jpg', '国家级大创结题', '大学生创新训练项目《新就业形态劳动者休息权法治保障实证研究》（202510656005）· 2026.05 通过结题', '国家级大学生创新训练项目通过结题的系统记录'],
+    ['assets/honors/05-outstanding-student-leader.jpg', '优秀学生干部', '西南民族大学 2023—2024 学年 · 2024.12 · 证书编号 10307yxxsgb20240307', '西南民族大学2023至2024学年优秀学生干部荣誉证书'],
+    ['assets/honors/06-career-planning-first.jpg', '职业规划大赛一等奖', '西南民族大学法学院第三届大学生职业规划大赛 · 成长赛道 · 2024.10', '西南民族大学法学院第三届大学生职业规划大赛成长赛道一等奖证书'],
+    ['assets/honors/07-boc-case-analysis.jpg', '“中银杯”案例分析优秀奖', '西南民族大学法学院 2024 年“中银杯”案例分析大赛 · 2024.05', '西南民族大学法学院2024年中银杯案例分析大赛优秀奖证书'],
+    ['assets/honors/08-moot-court-best-brief.jpg', '模拟法庭最佳书状奖', '西南民族大学 2025 年“发现杯”模拟法庭大赛 · 申请书最佳书状奖 · 2025.05', '西南民族大学2025年发现杯模拟法庭大赛申请书最佳书状奖证书']
+  ];
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCapB = document.getElementById('lbCapB');
+  const lbCapS = document.getElementById('lbCapS');
+  let honorIdx = 0;
+  function showHonor(i) {
+    honorIdx = (i + honors.length) % honors.length;
+    const h = honors[honorIdx];
+    lbImg.src = h[0]; lbImg.alt = h[3];
+    lbCapB.textContent = h[1]; lbCapS.textContent = h[2];
+  }
+  function openHonor(i) {
+    showHonor(i);
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lbClose').focus();
+  }
+  function closeHonor() {
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('[data-honor]').forEach(btn => btn.addEventListener('click', () => openHonor(Number(btn.dataset.honor))));
+  document.getElementById('lbClose').addEventListener('click', closeHonor);
+  document.getElementById('lbPrev').addEventListener('click', () => showHonor(honorIdx - 1));
+  document.getElementById('lbNext').addEventListener('click', () => showHonor(honorIdx + 1));
+  lb.addEventListener('click', e => { if (e.target === lb) closeHonor(); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeHonor();
+    else if (e.key === 'ArrowLeft') showHonor(honorIdx - 1);
+    else if (e.key === 'ArrowRight') showHonor(honorIdx + 1);
+  });
+</script>
 </body>
 </html>

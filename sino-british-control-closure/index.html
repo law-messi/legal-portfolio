@@ -223,6 +223,29 @@
     .toast { position: fixed; right: 25px; bottom: 23px; padding: 11px 14px; border-radius: 9px; background: var(--charcoal); color: #fff; font-size: 12px; box-shadow: var(--shadow); opacity: 0; transform: translateY(8px); pointer-events: none; transition: .2s ease; z-index: 20; }
     .toast.show { opacity: 1; transform: translateY(0); }
     .small { color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .scope-strip { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 18px 0 0; padding: 12px 17px; background: rgba(255, 254, 250, .7); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0; font-size: 12px; color: var(--ink); line-height: 1.7; }
+    .scope-strip b { color: var(--gold); font-size: 11px; letter-spacing: .08em; white-space: nowrap; }
+    .scope-strip span { color: var(--muted); }
+    .scope-strip span::before { content: "·"; margin-right: 8px; color: #c3b9a3; }
+    .matrix td.inspect { cursor: pointer; transition: background .15s ease; }
+    .matrix td.inspect:hover { background: #fffaf0; }
+    .matrix td.inspect.active { background: var(--gold-soft); box-shadow: inset 0 -2px 0 var(--gold); font-weight: 600; }
+    .inspect-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .inspect-meta > div { border: 1px solid var(--line); border-radius: 9px; padding: 11px 13px; background: #fcfbf7; }
+    .inspect-meta span { display: block; color: var(--gold); font-size: 10.5px; letter-spacing: .08em; margin-bottom: 4px; }
+    .inspect-meta p { margin: 0; font-size: 12px !important; line-height: 1.7 !important; color: var(--ink) !important; }
+    .draft { margin-top: 18px; padding: 16px 18px; background: #fffaf0; border: 1px solid #e6cf9e; border-radius: 12px; }
+    .draft-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .draft-head h4 { margin: 0; font-size: 13px; }
+    .draft p { color: var(--ink); font-size: 12px; line-height: 1.75; }
+    .draft ol { margin: 4px 0 6px 19px; padding: 0; display: grid; gap: 4px; font-size: 12px; line-height: 1.65; color: var(--ink); }
+    .verify-box { margin: 0 0 14px; padding: 12px 14px; border-radius: 9px; font-size: 12px; line-height: 1.7; border: 1px solid; }
+    .verify-box.ok { background: var(--green-soft); border-color: #bfdccb; color: var(--green); }
+    .verify-box.bad { background: var(--red-soft); border-color: #efc5c1; color: var(--red); }
+    .verify-box b { display: block; margin-bottom: 2px; }
+    .swap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; }
+    .swap a { color: var(--blue); text-decoration: none; }
+    .swap a:hover { color: var(--charcoal); text-decoration: underline; }
     @media (max-width: 980px) {
       .rail { width: 205px; }
       .content { padding: 27px 22px; }
@@ -238,7 +261,7 @@
       .brand-text { padding: 0; }
       .brand-text span { display: none; }
       .label, .boundary, .rail-foot { display: none; }
-      .nav { display: flex; overflow-x: auto; padding-bottom: 2px; }
+      .nav { display: flex; flex-wrap: wrap; padding-bottom: 2px; }
       .nav button { width: auto; white-space: nowrap; padding: 8px 10px; }
       .topbar { height: 52px; padding: 0 15px; justify-content: flex-start; gap: 8px; }
       .crumb { display: none; }
@@ -257,9 +280,14 @@
       .five { grid-template-columns: repeat(2,1fr); }
       .kri-grid { grid-template-columns: 1fr; }
       .gate { grid-template-columns: 1fr; }
+      .inspect-meta { grid-template-columns: 1fr; }
       .event { grid-template-columns: 80px 17px 1fr; }
-      .table-wrap { overflow-x: auto; }
-      .matrix { min-width: 640px; }
+      .table-wrap { overflow-x: visible; }
+      .matrix { width: 100%; table-layout: fixed; font-size: 11px; }
+      .matrix th, .matrix td { padding: 9px 4px; }
+      .matrix th:first-child, .matrix td:first-child { width: 46px; padding-left: 8px; }
+      .matrix th { font-size: 10px; white-space: nowrap; }
+      .matrix td.inspect { line-height: 1.35; }
       .section-head { flex-direction: column; align-items: flex-start; gap: 4px; }
     }
     @media (max-width: 560px) {
@@ -299,6 +327,7 @@
             </div>
             <div class="hero-foot"><span>工作台：<strong>制度审查与操作风险整改闭环</strong></span><span>结构演示版 · 合成样本</span></div>
           </div>
+          <div class="scope-strip"><b>实习期间经手</b><span>初审制度流程 20 余份</span><span>出书面意见 30 余条</span><span>参与 RCSA 自评估、KRI 监测 20 余项</span><span>维护内控矩阵与整改台账</span></div>
           <div class="metrics"><div class="metric"><strong>5 维</strong><span>依据、权限、一致性、可执行性、留痕</span></div><div class="metric"><strong>30 项</strong><span>6 条线 × 每条线 5 项巡检</span></div><div class="metric"><strong>8 个</strong><span>KRI 指标字典，带阈值和动作</span></div><div class="metric"><strong>3 项</strong><span>按期销项，双证据闸门</span></div></div>
           <div class="section-head"><div><div class="eyebrow">监督路径</div><h2>从制度文本到整改证据，四步走完一个闭环</h2></div><p>查文件只是起点，后面还有动作</p></div>
           <div class="panel"><div class="process"><div class="process-step"><span class="num">01</span><strong>制度五维审查</strong><span>先看依据与权限，再看流程能不能执行、执行后有没有留痕。</span></div><div class="process-step"><span class="num">02</span><strong>30 项条线巡检</strong><span>销售、保全、理赔、财务、投诉、印章授权，各取 5 个可验证节点。</span></div><div class="process-step"><span class="num">03</span><strong>KRI 异常监测</strong><span>把异常波动写成指标字典，明确口径、数据源、阈值和复核动作。</span></div><div class="process-step"><span class="num">04</span><strong>双证据销项</strong><span>整改动作证据 + 效果证据同时具备，才进入销项；否则退回或升级。</span></div></div></div>
@@ -306,7 +335,7 @@
           <div class="grid-2"><div class="panel blue quote-panel"><p class="quote">“制度审查不能只摘录监管条文，还要追到责任部门、操作节点和销项证据。”<small>监督原则 · 先看依据，再验执行，最后核对效果</small></p></div><div class="panel"><h3>五个维度分别问什么</h3><div class="dims"><div><b>依据</b><span>有没有上位规定或监管条文撑着，条款能不能对得上。</span></div><div><b>权限</b><span>谁有权批、批到哪一级、职责分得开分不开。</span></div><div><b>一致性</b><span>同一件事在不同制度、不同条线里说法一致不一致。</span></div><div><b>可执行性</b><span>流程节点能不能落地，时限、角色、表单齐不齐。</span></div><div><b>留痕</b><span>做完留没留下可查的记录，抽查时拿不拿得出来。</span></div></div></div></div>
           <div class="section-head"><div><div class="eyebrow">解决的问题</div><h2>三个原来卡住的地方</h2></div><p>从“审查过了”走到“风险真的被管住”</p></div>
           <div class="result-grid"><div class="result-card"><span class="tag">原问题 01</span><h3>制度要求与操作节点脱节</h3><p>用五维法把“有没有依据”往下拆到权限、职责分离、时限和留痕，意见能落到具体流程节点上，不只停在文字层面。</p></div><div class="result-card"><span class="tag">原问题 02</span><h3>整改容易只交一份说明</h3><p>设计双证据闸门：动作证据证明做过，效果证据证明有效；缺一项就退回补证，避免“材料闭环、风险未闭环”。</p></div><div class="result-card"><span class="tag">原问题 03</span><h3>异常监测有数但无动作</h3><p>沉淀 8 个 KRI 字典，把指标口径、阈值、数据源和触发动作放在一起，便于条线复核和月报追踪。</p></div></div>
-          <div class="verification"><strong>验证结果</strong><span>20 余份制度流程审查 · 30 余条书面意见 · 20 余项 RCSA/KRI 监测</span><span><b>模拟闭环：</b>3 项按期销项 · 2 次退回 · 1 项逾期</span><span>定位：辅助监督与证据管理，不替代条线负责人决策</span></div>
+          <div class="verification"><strong>模拟闭环记录</strong><span>3 项按期销项 · 2 次退回 · 1 项逾期</span><span>案例为合成样本，只用于展示双证据闸门怎么判</span><span>定位：辅助监督与证据管理，不替代条线负责人决策</span></div>
           <div class="section-head"><div><div class="eyebrow">客观看这个项目</div><h2>把机制放回组织里看</h2></div><p>好在哪、差在哪、接下去怎么走</p></div>
           <div class="swot-grid"><div class="swot"><b>做对了什么</b><p>把制度审查、RCSA/KRI 和整改台账连成一条证据链，既能支撑审查，也能支撑后续督办和复核。</p></div><div class="swot"><b>还差什么</b><p>KRI 口径还需要和真实数据系统校准，当前页面只是工作台状态，不能替代正式监测报表。</p></div><div class="swot"><b>下一步</b><p>把高频退回原因沉淀成制度模板和培训清单，推动问题从个案整改转向流程预防。</p></div><div class="swot"><b>最该警惕的</b><p>监管规则更新、跨条线职责不清和指标口径漂移，都可能让“合规形式”盖住操作风险，抽查和效果验证不能省。</p></div></div>
           <div class="section-head"><div><div class="eyebrow">业务背景</div><h2>为什么这套东西适合中英人寿这样的总部合规岗</h2></div><p>对准的是总部合规岗每天真正在做的事</p></div>
@@ -319,8 +348,9 @@
           <div class="eyebrow">工具 02</div><h2>制度审查台</h2><p class="lead">选一份制度样本，沿着五维法看书面意见怎么落到流程、责任和留痕。展示的是审查辅助台，最终意见还要回到监管条文和条线事实。</p>
           <div class="toolbar"><span class="hint">样本范围：3 份；完整口径为 20 余份制度流程、30 余条书面意见</span><button class="btn primary" id="createOpinion">生成书面意见草稿</button></div>
           <div class="board"><div class="list" id="policyList"></div><div class="panel" id="policyDetail"></div></div>
-          <div class="section-head"><div><div class="eyebrow">巡检设计</div><h2>30 项巡检怎么避免“只看文件”</h2></div><p>每条线 5 项，覆盖制度、流程、证据和责任</p></div>
-          <div class="panel table-wrap"><table class="matrix"><thead><tr><th>业务条线</th><th>巡检 1</th><th>巡检 2</th><th>巡检 3</th><th>巡检 4</th><th>巡检 5</th></tr></thead><tbody><tr><td><strong>销售</strong></td><td>适当性与双录</td><td>回访时限</td><td>费用/激励授权</td><td>异常件复核</td><td>证据归档</td></tr><tr><td><strong>保全</strong></td><td>身份核验</td><td>授权分级</td><td>资料完整性</td><td>时限控制</td><td>回退留痕</td></tr><tr><td><strong>理赔</strong></td><td>受理登记</td><td>材料补正</td><td>核赔权限</td><td>超期预警</td><td>拒付复核</td></tr><tr><td><strong>财务</strong></td><td>付款授权</td><td>对账差异</td><td>复核分离</td><td>异常冲销</td><td>凭证留存</td></tr><tr><td><strong>投诉</strong></td><td>分类分派</td><td>响应时限</td><td>升级机制</td><td>回访记录</td><td>重复投诉分析</td></tr><tr><td><strong>印章授权</strong></td><td>申请人权限</td><td>审批链条</td><td>用印台账</td><td>版本一致</td><td>归档可追溯</td></tr></tbody></table></div>
+          <div class="section-head"><div><div class="eyebrow">巡检设计</div><h2>30 项巡检怎么避免“只看文件”</h2></div><p>每条线 5 项，点表格里的单元格看查什么、要什么证据、常见偏差</p></div>
+          <div class="panel table-wrap"><table class="matrix"><thead><tr><th>业务条线</th><th>巡检 1</th><th>巡检 2</th><th>巡检 3</th><th>巡检 4</th><th>巡检 5</th></tr></thead><tbody id="inspectBody"></tbody></table></div>
+          <div class="panel" id="inspectPanel" style="margin-top:12px"></div>
         </section>
 
         <section class="view" data-view="kri">
@@ -339,6 +369,7 @@
           <div class="eyebrow">工具 05</div><h2>运行复盘</h2><p class="lead">把设计依据、运行结果和下一轮想改的地方记在这里，供条线复核和后续修订。</p>
           <div class="replay"><div class="replay-list"><div class="replay-item"><div class="num">01</div><div><strong>为什么不只做制度对照表？</strong><p>保险制度的风险不只在条文有没有写，还在授权是否清楚、流程能不能执行、证据能不能留下。审查扩展为五维，意见才能落到条线动作。</p></div></div><div class="replay-item"><div class="num">02</div><div><strong>双证据闸门解决了什么？</strong><p>很多整改能拿出培训通知、制度修订稿，但这些只是动作证据；如果没有异常率下降、抽查通过或重复问题减少等效果证据，就不能证明风险被控制。</p></div></div><div class="replay-item"><div class="num">03</div><div><strong>退回和逾期怎么处理？</strong><p>把原因记清楚：缺动作、缺效果、口径不清或责任人不明确。对逾期事项保留提醒记录并提示升级；这个工作台负责证据和节奏管理。</p></div></div><div class="replay-item"><div class="num">04</div><div><strong>下一轮怎么改？</strong><p>先和真实数据源校准 8 个 KRI 的口径，再按退回原因更新制度模板和培训清单；抽查还留着，防止指标正常但实际操作走样。</p></div></div></div><div class="panel gold"><h3>控制机制摘要</h3><p class="callout">把制度要求拆成检查点，把整改要求拆成证据，把异常信号拆成下一步动作。</p><h3 style="margin-top:23px">运行边界</h3><p>当前数据为合成样本，KRI 数值和案例用于展示工作机制；真实销项仍需要条线负责人、合规负责人或授权管理人员确认。</p><h3 style="margin-top:23px">运行结论</h3><p>制度审查、风险监测和整改台账之间形成一条可追溯的线。</p></div></div>
         </section>
+        <nav class="swap" aria-label="项目切换"><a href="../index.html">← 回作品集</a><a href="../baimaike-contract-risk/index.html">另一个项目：百迈科 · 合同风险审查 →</a></nav>
       </div>
     </main>
   </div>
@@ -366,22 +397,93 @@
       { id: 'R-031', title: '投诉重复问题整改', owner: '客户服务部', status: '退回补证', statusClass: 'warn', returns: 2, action: '完成重复投诉分类并开展条线培训。', effect: '需要提交培训签到、抽查结果及重复投诉趋势。', events: [['10/20', '发现问题', '同类投诉连续出现'], ['10/27', '首次退回', '只有培训通知，缺签到与效果'], ['11/06', '再次退回', '补交签到，但缺趋势验证'], ['11/13', '当前状态', '待补效果证据']] },
       { id: 'R-034', title: '保全资料补正时限', owner: '保全管理部', status: '逾期跟进', statusClass: 'bad', returns: 0, action: '统一补正通知模板并设置超期升级。', effect: '需提供模板启用记录、超期清单和复核结论。', events: [['10/24', '发现问题', '补正通知口径不一致'], ['11/02', '承诺完成', '条线承诺 11/10 前完成'], ['11/16', '逾期提醒', '未提交效果证据，已提示升级'], ['11/20', '当前状态', '责任人需说明原因并补交材料']] }
     ];
+    const inspects = [
+      ['销售', '适当性与双录', '产品风险等级与客户风险测评是否匹配，销售过程是否按规定双录。', '风险测评问卷、双录视频抽段、投保单签字页。', '测评日期晚于投保，双录缺关键告知句。'],
+      ['销售', '回访时限', '新契约回访是否在规定时限内完成，异常件是否复核。', '回访系统记录、未接通件台账、复核签字。', '超期未回访仍确认承保，异常件无复核人。'],
+      ['销售', '费用/激励授权', '渠道佣金、激励方案是否经过授权审批，是否超比例或超预算。', '激励方案审批单、佣金结算表、预算对比表。', '先执行后补批，方案口径与结算表不一致。'],
+      ['销售', '异常件复核', '可疑投保、集中退保、短期高额投保是否触发二次复核。', '异常件清单、复核意见、上报邮件。', '只登记不复核，复核意见没有结论。'],
+      ['销售', '证据归档', '销售环节关键材料是否按件归档、可追溯。', '保单档案目录、抽查清单、缺失补录记录。', '档案缺失无补录期限，只查有无不查完整性。'],
+      ['保全', '身份核验', '保全变更是否完成客户身份核验，代办件是否有授权。', '身份证明、授权委托书、核验截屏。', '代办件无授权或授权过期，联系方式变更未回拨。'],
+      ['保全', '授权分级', '退保、受益人变更、大额领取是否按金额和权限逐级审批。', '审批流截图、权限表、超权限上报记录。', '拆单规避审批，审批人与经办人同一人。'],
+      ['保全', '资料完整性', '变更申请材料是否齐全且与系统录入一致。', '申请单、影像件、系统录入字段。', '影像缺页，录入与原件不一致。'],
+      ['保全', '时限控制', '保全件受理、补正、办结是否在规定时限内。', '保全系统时效报表、补正通知记录。', '补正通知未留痕，超期件未标注原因。'],
+      ['保全', '回退留痕', '退回件是否记录原因、责任人和重新提交时间。', '退回原因台账、重新提交记录。', '退回原因只写“资料不全”，无法统计复盘。'],
+      ['理赔', '受理登记', '报案、受理是否当日登记，报案信息是否完整。', '报案登记表、系统受理时间戳。', '线下报案未及时录入，联系记录缺失。'],
+      ['理赔', '材料补正', '补正通知是否一次性告知，补正期限是否明确。', '补正通知书、短信或邮件记录。', '多次补正无统一清单，口头通知无留痕。'],
+      ['理赔', '核赔权限', '核赔金额、案件类型是否在授权范围内，超权限是否上报。', '核赔权限表、审批记录、超权限清单。', '超权限未经审批即结案。'],
+      ['理赔', '超期预警', '理赔案件是否按法定和制度时限预警，超期是否复核。', '超期清单、预警记录、复核意见。', '预警只看系统提示，无人工复核结论。'],
+      ['理赔', '拒付复核', '拒付、减赔案件是否二次复核并说明依据。', '拒付通知、复核记录、依据条款。', '拒付理由模板化，未引用具体条款。'],
+      ['财务', '付款授权', '付款申请是否按金额分级审批，收款账户是否与合同一致。', '付款审批单、合同账户页、银行回单。', '收款账户变更有邮件但无书面确认。'],
+      ['财务', '对账差异', '银行、业务系统与财务账是否定期对账，差异是否处理闭环。', '银行余额调节表、差异清单、处理记录。', '差异长期挂账，未指定责任人。'],
+      ['财务', '复核分离', '制单、复核、付款岗位是否分离，系统权限是否匹配。', '岗位职责表、系统权限清单、操作日志。', '同一人兼制单与复核，离岗账号未停用。'],
+      ['财务', '异常冲销', '冲销、红字调整是否说明原因并经复核。', '冲销凭证、原因说明、复核签字。', '月末集中冲销，原因写“调整”无附件。'],
+      ['财务', '凭证留存', '会计凭证与原始单据是否完整归档，借阅是否登记。', '凭证装订册、附件清单、借阅登记簿。', '电子附件未关联凭证号，借阅无归还时间。'],
+      ['投诉', '分类分派', '投诉是否按类型、紧急程度分类，并在时限内分派到责任部门。', '投诉台账、分派记录、时限统计。', '分类靠人工记忆，重复投诉未合并。'],
+      ['投诉', '响应时限', '首次响应、处理、答复是否在规定时限内。', '系统时间戳、回访记录。', '超时件无延期审批，答复口径不一致。'],
+      ['投诉', '升级机制', '重大、群体、监管转办投诉是否及时升级。', '升级单、上报记录、处置纪要。', '升级标准写得模糊，实际靠个人判断。'],
+      ['投诉', '回访记录', '投诉办结后是否回访，客户是否确认处理结果。', '回访录音、满意度记录。', '回访只记“已联系”，无客户确认。'],
+      ['投诉', '重复投诉分析', '同类问题是否按月聚类分析并推动整改。', '重复投诉分析表、整改跟踪单。', '只统计数量，不写原因和整改责任部门。'],
+      ['印章授权', '申请人权限', '用印申请是否在本人权限内，是否写明用印事由和份数。', '用印申请单、权限台账。', '代签负责人姓名，事由写“业务需要”。'],
+      ['印章授权', '审批链条', '用印是否按文件类型走完整审批链，例外是否留说明。', '审批流截图、例外说明。', '紧急用印先盖后批，例外无审批人确认。'],
+      ['印章授权', '用印台账', '每次用印是否登记时间、文件名称、份数、经办人。', '印章使用登记簿、盖章原件照片。', '台账漏登，份数与申请不符。'],
+      ['印章授权', '版本一致', '用印文件与审批终稿版本是否一致。', '终稿版本号、用印文件、比对记录。', '审批后正文有改动，未重新走审批。'],
+      ['印章授权', '归档可追溯', '用印后合同、授权文件是否在规定时限归档，可检索。', '归档目录、电子影像、借阅记录。', '纸质件留在个人手里，归档目录与实物不符。']
+    ];
     const state = { policy: 0, kri: 0, case: 0 };
     const $ = id => document.getElementById(id);
     function toast(text) { const t = $('toast'); t.textContent = text; t.classList.add('show'); clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove('show'), 2200); }
     function renderPolicies() { $('policyList').innerHTML = '<div class="list-head">制度样本 / 点击查看五维审查</div>' + policies.map((p, i) => `<button class="list-item ${i === state.policy ? 'selected' : ''}" data-policy="${i}"><span class="status ${p.statusClass}">${p.status}</span><strong>${p.title}</strong><span>${p.id} · ${p.owner}</span></button>`).join(''); document.querySelectorAll('[data-policy]').forEach(el => el.addEventListener('click', () => { state.policy = Number(el.dataset.policy); renderPolicies(); renderPolicyDetail(); })); }
-    function renderPolicyDetail() { const p = policies[state.policy]; $('policyDetail').innerHTML = `<div class="detail-head"><div><h2>${p.title}</h2><p>${p.id} · 责任条线：${p.owner}</p></div><span class="status ${p.statusClass}">${p.status}</span></div><div class="opinion"><b>书面意见摘要：</b>${p.opinion}</div><div class="five">${p.dims.map((d, i) => `<div class="five-item"><span class="n">D${i + 1}</span><strong>${d[0]}</strong><span>${d[1]}</span></div>`).join('')}</div><h3>审查记录</h3>${p.notes.map((n, i) => `<div style="padding:11px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)"><b style="color:var(--gold);margin-right:8px">0${i + 1}</b>${n}</div>`).join('')}<p class="small" style="margin:14px 0 0">页面展示的是意见草稿和依据定位，最终意见需要回到监管条文、制度原文和条线事实核验。</p>`; }
+    function renderPolicyDetail() { const p = policies[state.policy]; $('policyDetail').innerHTML = `<div class="detail-head"><div><h2>${p.title}</h2><p>${p.id} · 责任条线：${p.owner}</p></div><span class="status ${p.statusClass}">${p.status}</span></div><div class="opinion"><b>书面意见摘要：</b>${p.opinion}</div><div class="five">${p.dims.map((d, i) => `<div class="five-item"><span class="n">D${i + 1}</span><strong>${d[0]}</strong><span>${d[1]}</span></div>`).join('')}</div><h3>审查记录</h3>${p.notes.map((n, i) => `<div style="padding:11px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)"><b style="color:var(--gold);margin-right:8px">0${i + 1}</b>${n}</div>`).join('')}<p class="small" style="margin:14px 0 0">页面展示的是意见草稿和依据定位，最终意见需要回到监管条文、制度原文和条线事实核验。</p><div id="draftSlot"></div>`; }
+    function copyText(text, okMsg) {
+      const fallback = () => { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast(okMsg); } catch (e) { toast('复制失败，请手动选择文字'); } document.body.removeChild(ta); };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(() => toast(okMsg)).catch(fallback); } else { fallback(); }
+    }
+    function generateDraft() {
+      const p = policies[state.policy];
+      const slot = $('draftSlot'); if (!slot) return;
+      const dimsText = p.dims.map(d => `${d[0]}：${d[1]}`).join('；');
+      const suggest = `请${p.owner}对上述问题逐项确认，补充执行节点和留痕材料后回复；涉及权限或制度冲突的，提交条线负责人复核。`;
+      slot.innerHTML = `<div class="draft"><div class="draft-head"><h4>书面意见草稿 · ${p.id}</h4><button class="btn" id="copyDraft" type="button">复制草稿</button></div><p style="margin:0 0 6px"><b>一、总体意见：</b>${p.opinion}</p><p style="margin:0 0 6px"><b>二、五维审查：</b>${dimsText}</p><p style="margin:0 0 2px"><b>三、主要问题：</b></p><ol>${p.notes.map(n => `<li>${n}</li>`).join('')}</ol><p style="margin:8px 0 0"><b>四、下一步建议：</b>${suggest}</p><p class="small" style="margin:8px 0 0">法律合规部（实习生初审草稿）· 待条线复核</p></div>`;
+      const plain = `关于《${p.title}》的审查意见（草稿）\n\n一、总体意见\n${p.opinion}\n\n二、五维审查\n${dimsText}\n\n三、主要问题\n${p.notes.map((n, i) => `${i + 1}. ${n}`).join('\n')}\n\n四、下一步建议\n${suggest}\n\n法律合规部（实习生初审草稿）`;
+      document.getElementById('copyDraft').addEventListener('click', () => copyText(plain, '书面意见草稿已复制'));
+      toast('书面意见草稿已生成，可复制');
+    }
+    function renderInspects() {
+      const lines = ['销售', '保全', '理赔', '财务', '投诉', '印章授权'];
+      $('inspectBody').innerHTML = lines.map(line => {
+        const cells = inspects.map((x, i) => ({ x, i })).filter(o => o.x[0] === line).map(o => `<td class="inspect" data-inspect="${o.i}">${o.x[1]}</td>`).join('');
+        return `<tr><td><strong>${line}</strong></td>${cells}</tr>`;
+      }).join('');
+      document.querySelectorAll('[data-inspect]').forEach(el => el.addEventListener('click', () => showInspect(Number(el.dataset.inspect))));
+      showInspect(0);
+    }
+    function showInspect(i) {
+      const x = inspects[i];
+      document.querySelectorAll('[data-inspect]').forEach(el => el.classList.toggle('active', Number(el.dataset.inspect) === i));
+      $('inspectPanel').innerHTML = `<div class="detail-head" style="margin-bottom:6px"><div><div class="eyebrow">巡检明细 · ${x[0]}</div><h3 style="margin:7px 0 0;font-size:19px">${x[1]}</h3></div><span class="status warn">节点 ${String(i + 1).padStart(2, '0')} / 30</span></div><div class="inspect-meta"><div><span>查什么</span><p>${x[2]}</p></div><div><span>看什么证据</span><p>${x[3]}</p></div><div><span>常见偏差</span><p>${x[4]}</p></div></div>`;
+    }
     function renderKris() { const filter = $('kriFilter').value; const shown = kris.filter(k => filter === 'all' || k.line === filter); $('kriCount').textContent = `展示 ${shown.length} / 8 个指标字典`; $('kriGrid').innerHTML = shown.map(k => `<div class="kri ${kris.indexOf(k) === state.kri ? 'selected' : ''}" data-kri="${kris.indexOf(k)}"><div class="kri-top"><code>${k.code}</code><span class="status ${k.line === '投诉' ? 'warn' : 'good'}">${k.line}</span></div><strong>${k.title}</strong><p>${k.desc}</p></div>`).join(''); document.querySelectorAll('[data-kri]').forEach(el => el.addEventListener('click', () => { state.kri = Number(el.dataset.kri); renderKris(); renderKriDetail(); })); }
     function renderKriDetail() { const k = kris[state.kri]; $('kriDetail').innerHTML = `<div class="eyebrow">指标详情</div><h3 style="margin-top:8px">${k.code} · ${k.title}</h3><div class="key"><span>指标含义</span><strong>${k.desc}</strong></div><div class="key"><span>阈值示例</span><strong>${k.threshold}</strong></div><div class="key"><span>数据源</span><strong>${k.source}</strong></div><div class="key"><span>责任人</span><strong>${k.owner}</strong></div><div class="key"><span>触发动作</span><strong>${k.action}</strong></div><p class="small" style="margin:14px 0 0">KRI 的价值在于动作可追溯，不在于把所有指标都做成红色预警。</p>`; }
     function renderCases() { $('caseList').innerHTML = cases.map((c, i) => `<div class="case ${i === state.case ? 'selected' : ''}" data-case="${i}"><div class="case-top"><strong>${c.title}</strong><span class="status ${c.statusClass}">${c.status}</span></div><p>${c.id} · ${c.owner}${c.returns ? ` · 已退回 ${c.returns} 次` : ''}</p></div>`).join(''); document.querySelectorAll('[data-case]').forEach(el => el.addEventListener('click', () => { state.case = Number(el.dataset.case); renderCases(); renderCaseDetail(); })); }
-    function renderCaseDetail() { const c = cases[state.case]; const complete = c.statusClass === 'good'; $('caseDetail').innerHTML = `<div class="detail-head"><div><h2>${c.title}</h2><p>${c.id} · 责任部门：${c.owner}</p></div><span class="status ${c.statusClass}">${c.status}</span></div><div class="gate"><div class="evidence ${complete ? 'complete' : 'missing'}"><b>${complete ? '✓' : '△'} 动作证据</b><span>${c.action}</span><small>${complete ? '已核验：制度/流程、责任人或培训等材料' : '当前缺口：需要补充可核验的动作材料'}</small></div><div class="evidence ${complete ? 'complete' : 'missing'}"><b>${complete ? '✓' : '△'} 效果证据</b><span>${c.effect}</span><small>${complete ? '已核验：抽查结果或指标趋势' : '当前缺口：不能只用“已完成”替代效果证明'}</small></div></div><div class="opinion"><b>销项判断：</b>${complete ? '双证据齐备，可进入按期销项记录。' : c.statusClass === 'bad' ? '已逾期，需保留提醒记录并提示责任部门说明原因。' : `退回补证（累计 ${c.returns} 次），当前不能销项。`}</div><h3 style="margin-top:19px">时间线</h3><div class="timeline">${c.events.map(e => `<div class="event"><time>${e[0]}</time><div class="line"></div><p>${e[1]}<small>${e[2]}</small></p></div>`).join('')}</div>`; }
+    function renderCaseDetail() { const c = cases[state.case]; const complete = c.statusClass === 'good'; $('caseDetail').innerHTML = `<div class="detail-head"><div><h2>${c.title}</h2><p>${c.id} · 责任部门：${c.owner}</p></div><span class="status ${c.statusClass}">${c.status}</span></div><div id="verifySlot"></div><div class="gate"><div class="evidence ${complete ? 'complete' : 'missing'}"><b>${complete ? '✓' : '△'} 动作证据</b><span>${c.action}</span><small>${complete ? '已核验：制度/流程、责任人或培训等材料' : '当前缺口：需要补充可核验的动作材料'}</small></div><div class="evidence ${complete ? 'complete' : 'missing'}"><b>${complete ? '✓' : '△'} 效果证据</b><span>${c.effect}</span><small>${complete ? '已核验：抽查结果或指标趋势' : '当前缺口：不能只用“已完成”替代效果证明'}</small></div></div><div class="opinion"><b>销项判断：</b>${complete ? '双证据齐备，可进入按期销项记录。' : c.statusClass === 'bad' ? '已逾期，需保留提醒记录并提示责任部门说明原因。' : `退回补证（累计 ${c.returns} 次），当前不能销项。`}</div><h3 style="margin-top:19px">时间线</h3><div class="timeline">${c.events.map(e => `<div class="event"><time>${e[0]}</time><div class="line"></div><p>${e[1]}<small>${e[2]}</small></p></div>`).join('')}</div>`; }
+    function verifyCurrent() {
+      const c = cases[state.case];
+      const slot = $('verifySlot'); if (!slot) return;
+      const complete = c.statusClass === 'good';
+      if (complete) slot.innerHTML = '<div class="verify-box ok"><b>复核通过（演示）</b>动作证据：已核验；效果证据：已核验。双证据齐备，可记录按期销项。</div>';
+      else if (c.statusClass === 'bad') slot.innerHTML = '<div class="verify-box bad"><b>复核未通过（演示）</b>已逾期：缺效果证据，保留提醒记录并提示升级，待责任部门说明原因、补交材料。</div>';
+      else slot.innerHTML = `<div class="verify-box bad"><b>复核未通过（演示）</b>退回补证（累计 ${c.returns} 次）：动作材料已有培训通知与签到，但缺趋势验证，暂不能销项。</div>`;
+      toast(complete ? '复核通过：双证据齐备，可记录销项' : '复核未通过：已生成补证或逾期提醒');
+    }
     const viewBtns = Array.from(document.querySelectorAll('[data-target]'));
     function activateView(target, updateHash) { viewBtns.forEach(b => b.classList.toggle('active', b.dataset.target === target)); document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.dataset.view === target)); if (updateHash) history.replaceState(null, '', '#' + target); }
     viewBtns.forEach(btn => btn.addEventListener('click', () => { activateView(btn.dataset.target, true); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
     const initView = location.hash.slice(1);
     if (initView && document.querySelector(`.view[data-view="${initView}"]`)) activateView(initView, false);
-    $('createOpinion').addEventListener('click', () => toast('意见草稿已生成：权限边界、执行节点、留痕证据')); $('kriFilter').addEventListener('change', renderKris); $('verifyCase').addEventListener('click', () => { const c = cases[state.case]; toast(c.statusClass === 'good' ? '复核通过：双证据齐备，可记录销项' : '复核未通过：已生成补证或逾期提醒'); });
-    renderPolicies(); renderPolicyDetail(); renderKris(); renderKriDetail(); renderCases(); renderCaseDetail();
+    $('createOpinion').addEventListener('click', generateDraft);
+    $('kriFilter').addEventListener('change', renderKris);
+    $('verifyCase').addEventListener('click', verifyCurrent);
+    renderPolicies(); renderPolicyDetail(); renderKris(); renderKriDetail(); renderCases(); renderCaseDetail(); renderInspects();
   </script>
 </body>
 </html>

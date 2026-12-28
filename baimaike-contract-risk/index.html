@@ -148,6 +148,21 @@
     .finding-action span { display: block; color: var(--muted); font-size: 10px; }
     .finding-action strong { margin-top: 4px; font-size: 12px; color: var(--navy); }
     .rule-toolbar { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; margin: 16px 0; }
+    #ruleSearch { min-width: 200px; flex: 0 1 220px; }
+    .scope-strip { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 18px 0 0; padding: 12px 17px; background: rgba(255, 255, 255, .62); border: 1px solid var(--line); border-left: 3px solid var(--bmk); border-radius: 0 10px 10px 0; font-size: 12px; color: var(--ink); line-height: 1.7; }
+    .scope-strip b { color: var(--bmk); font-size: 11px; letter-spacing: .08em; white-space: nowrap; }
+    .scope-strip span { color: var(--muted); }
+    .scope-strip span::before { content: "·"; margin-right: 8px; color: #aeb8c1; }
+    .comm { margin-top: 18px; padding: 16px 18px; background: var(--amber-soft); border: 1px solid #ecd3b2; border-radius: 12px; }
+    .comm-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+    .comm-head strong { font-size: 13px; color: var(--ink); }
+    .comm ol { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; counter-reset: comm; }
+    .comm li { position: relative; padding-left: 24px; font-size: 12px; line-height: 1.65; color: var(--ink); }
+    .comm li::before { counter-increment: comm; content: counter(comm); position: absolute; left: 0; top: 1px; width: 17px; height: 17px; border-radius: 50%; background: var(--amber); color: #fff; font-size: 10px; display: grid; place-items: center; }
+    .comm li span { display: block; color: var(--muted); margin-top: 2px; }
+    .swap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; }
+    .swap a { color: var(--blue); text-decoration: none; }
+    .swap a:hover { color: var(--navy); text-decoration: underline; }
     .rule-layout { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(260px,.75fr); gap: 14px; align-items: start; }
     .rule-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
     .rule { border: 1px solid var(--line); border-radius: 11px; padding: 15px; background: var(--surface); cursor: pointer; }
@@ -230,7 +245,7 @@
       .brand-text { padding: 0; }
       .brand-text span { display: none; }
       .rail-label, .scope, .rail-foot { display: none; }
-      .nav { display: flex; overflow-x: auto; padding-bottom: 2px; }
+      .nav { display: flex; flex-wrap: wrap; padding-bottom: 2px; }
       .nav button { width: auto; white-space: nowrap; padding: 8px 10px; }
       .topbar { padding: 0 15px; height: 52px; justify-content: flex-start; gap: 8px; }
       .crumb { display: none; }
@@ -299,6 +314,7 @@
             </div>
             <div class="hero-foot"><span>工作台：<strong>合同全生命周期审查与供应商准入风险清单</strong></span><span>结构演示版 · 合成样本</span></div>
           </div>
+          <div class="scope-strip"><b>实习期间经手</b><span>审经销、采购、技术服务、保密四类合同 30 余份</span><span>出检索报告 10 余份</span><span>合规问题清单 15 项并跟踪整改</span><span>参与 IPO 尽调底稿归集、用印登记与合同归档</span></div>
           <div class="metrics">
             <div class="metric"><span class="num">37</span><span class="label">条条款风险规则，覆盖 4 类合同</span></div>
             <div class="metric"><span class="num">16</span><span class="label">项供应商准入评分项</span></div>
@@ -365,8 +381,8 @@
         <section class="view" data-view="clauses">
           <div class="eyebrow">工具 03</div>
           <h2>37 条条款风险规则</h2>
-          <p class="lead">先用规则把该看的地方过一遍，具体交易背景再由人判断。网页里放了 12 条代表性规则，完整的 37 条在实习时用的表里。</p>
-          <div class="rule-toolbar"><select id="ruleFilter" aria-label="按合同类型筛选"><option value="all">全部合同类型</option><option value="经销">经销合同</option><option value="采购">采购合同</option><option value="技术服务">技术服务合同</option><option value="保密">保密协议</option></select><span class="hint" id="ruleCount"></span></div>
+          <p class="lead">经销 10 条、采购 9 条、技术服务 9 条、保密 9 条，37 条规则全部展开在这里，可以按类型筛选，也可以搜条款关键词。具体交易背景再由人判断。</p>
+          <div class="rule-toolbar"><select id="ruleFilter" aria-label="按合同类型筛选"><option value="all">全部合同类型</option><option value="经销">经销合同（10）</option><option value="采购">采购合同（9）</option><option value="技术服务">技术服务合同（9）</option><option value="保密">保密协议（9）</option></select><input type="text" id="ruleSearch" placeholder="搜编号、标题或关键词" aria-label="搜索规则"><span class="hint" id="ruleCount"></span></div>
           <div class="panel" style="margin-bottom:16px">
             <div class="detail-head" style="margin-bottom:10px"><div><h3>拿一段合同文字试一下</h3><p>粘贴条款片段，看命中了哪几条规则。匹配只在浏览器本地跑，不联网、不上传。</p></div></div>
             <textarea id="pasteBox" style="width:100%;min-height:92px;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12px;line-height:1.7;font-family:inherit;background:#fbfcfd;resize:vertical" placeholder="例：乙方在授权区域内经销甲方产品，价格可按集采政策调整；质量召回由乙方配合，费用另行协商……"></textarea>
@@ -403,6 +419,7 @@
             <div class="panel soft-amber"><h3>一句话说清</h3><p class="callout">我把实习里反复做的合同审查、合规问题清单和用印归档，整理成了一条“先识别、再复核、留证据、可追溯”的流程。</p><h3 style="margin-top:23px">主动承认的限制</h3><p>样本数据经过合成标注；规则库不是法律意见库；页面不连接真实合同、不替代审批系统，也没有把 AI 放在决策位置。</p></div>
           </div>
         </section>
+        <nav class="swap" aria-label="项目切换"><a href="../index.html">← 回作品集</a><a href="../sino-british-control-closure/index.html">另一个项目：中英人寿 · 内控整改闭环 →</a></nav>
       </div>
     </main>
   </div>
@@ -413,21 +430,46 @@
       { id: 'BM-P-014', title: '采购合同 · 止血材料', type: '医疗器械采购', status: '中关注', statusClass: 'mid', owner: '供应链部', next: '业务确认交付条件 + 财务复核结算', summary: '建议带着证据包进入下一轮复核：先补验收指标和验收证据，再确认付款节点与不合格处置。', questions: [['资质', '已核对'], ['授权', '已核对'], ['价格结算', '需确认'], ['质量召回', '有条件'], ['违约退出', '需补充']], findings: [{ title: '验收标准没有落到可操作指标', detail: '合同引用了“符合质量要求”，但没有列明批号、外观、灭菌或随货文件的验收口径。', action: '补验收项目、异议期和不合格处置' }, { title: '付款节点与验收证据脱节', detail: '付款以收票为主，没有把验收记录和批次文件作为付款前置材料。', action: '将验收单与合格批次文件纳入结算包' }] }
     ];
     const rules = [
-      { code: 'D-01', type: '经销', title: '授权范围与合同区域一致', trigger: '合同约定区域大于授权书区域，或授权有效期不足覆盖履约期。', basis: '主体资质 / 授权书 / 区域条款', action: '补授权或缩小区域，升级业务负责人确认。' },
-      { code: 'D-02', type: '经销', title: '集采价格调整有证据入口', trigger: '价格可单方调整，但未写触发条件、通知方式和生效日。', basis: '价格表 / 集采政策 / 变更条款', action: '增加触发证据和书面确认，避免口头调价。' },
-      { code: 'D-03', type: '经销', title: '推广行为责任边界清楚', trigger: '推广、宣传、学术活动由经销商执行，但合同未分配合规责任。', basis: '推广约定 / 费用承担 / 反商业贿赂条款', action: '明确禁止事项、审批要求和留痕材料。' },
-      { code: 'P-01', type: '采购', title: '验收标准能被仓库执行', trigger: '只写“符合标准”，没有批号、随货资料或异议期。', basis: '技术要求 / 质量协议 / 验收单', action: '补充可核验指标和不合格处置路径。' },
-      { code: 'P-02', type: '采购', title: '付款与验收证据绑定', trigger: '付款节点没有绑定验收单、发票和批次追溯文件。', basis: '付款条款 / 验收记录 / 发票要求', action: '将资料齐套设为结算前置条件。' },
-      { code: 'P-03', type: '采购', title: '召回费用承担可执行', trigger: '质量责任只写“负责处理”，未写检测、退换、运输和通知费用。', basis: '质量责任 / 召回流程 / 费用条款', action: '拆分费用项并写明先行垫付与追偿。' },
-      { code: 'S-01', type: '技术服务', title: '服务交付有验收节点', trigger: '技术服务按工时结算，但没有成果物、里程碑和验收人。', basis: '服务范围 / 交付物 / 验收记录', action: '用里程碑和成果物替代笼统的“完成服务”。' },
-      { code: 'S-02', type: '技术服务', title: '设备现场安全责任分配', trigger: '服务人员进入生产或仓储场所，但没有写培训、违规和事故处理。', basis: '现场管理制度 / 安全培训 / 责任条款', action: '补入场要求、人员名单和事故报告时限。' },
-      { code: 'S-03', type: '技术服务', title: '服务数据不得无边界留存', trigger: '服务过程中可能接触工艺、客户或设备数据，但保密条款没有删除/返还要求。', basis: '保密条款 / 数据清单 / 终止后义务', action: '列明数据类型、访问权限和终止后处理。' },
-      { code: 'N-01', type: '保密', title: '保密信息定义有边界', trigger: '“一切信息均保密”但没有排除公开信息和合法已知信息。', basis: '保密定义 / 例外情形 / 证明责任', action: '补充排除项，降低后续举证争议。' },
-      { code: 'N-02', type: '保密', title: '保密期限与信息类型匹配', trigger: '所有信息统一期限，未区分商业秘密、个人信息和一般资料。', basis: '信息分级 / 期限 / 终止后义务', action: '按信息类型设置期限，明确返还和销毁。' },
-      { code: 'N-03', type: '保密', title: '违约救济不只写赔偿', trigger: '泄密只约定赔偿，未写停止使用、返还销毁和协助取证。', basis: '违约责任 / 禁止令风险 / 证据留存', action: '补充行为救济和证据配合义务。' }
+      { code: 'D-01', type: '经销', title: '授权范围与合同区域一致', trigger: '合同约定区域大于授权书区域，或授权有效期不足覆盖履约期。', basis: '主体资质 / 授权书 / 区域条款', action: '补授权或缩小区域，升级业务负责人确认。', kw: ['授权', '区域', '经销', '有效期'] },
+      { code: 'D-02', type: '经销', title: '集采价格调整有证据入口', trigger: '价格可单方调整，但未写触发条件、通知方式和生效日。', basis: '价格表 / 集采政策 / 变更条款', action: '增加触发证据和书面确认，避免口头调价。', kw: ['调价', '价格', '集采', '生效'] },
+      { code: 'D-03', type: '经销', title: '推广行为责任边界清楚', trigger: '推广、宣传、学术活动由经销商执行，但合同未分配合规责任。', basis: '推广约定 / 费用承担 / 反商业贿赂条款', action: '明确禁止事项、审批要求和留痕材料。', kw: ['推广', '宣传', '学术', '费用'] },
+      { code: 'D-04', type: '经销', title: '跨区销售与渠道约束', trigger: '只写经销区域，没有跨区域销售、线上渠道或窜货的违约责任。', basis: '区域条款 / 渠道政策 / 违约条款', action: '补跨区销售限制、价格管控与违约处理。', kw: ['窜货', '跨区', '线上', '渠道'] },
+      { code: 'D-05', type: '经销', title: '年度任务与考核可量化', trigger: '写了年度任务，但没有数量、统计口径和未达标后果。', basis: '经销目标 / 考核条款 / 终止条件', action: '写清任务量、考核周期、未达标调整或退出机制。', kw: ['年度任务', '考核', '销售目标', '经销任务'] },
+      { code: 'D-06', type: '经销', title: '安全库存与召回配货义务', trigger: '未约定经销商安全库存、批次备货和召回时配合下架、追回的责任。', basis: '库存要求 / 召回流程 / 配合义务', action: '约定库存下限、召回通知时限与追回费用。', kw: ['库存', '备货', '召回', '下架'] },
+      { code: 'D-07', type: '经销', title: '结算方式与账期回款风险', trigger: '账期、对账日和逾期违约金不完整，或没有信用额度上限。', basis: '结算条款 / 对账流程 / 信用政策', action: '补对账周期、逾期利息和超期停供条件。', kw: ['账期', '对账', '回款', '信用额度'] },
+      { code: 'D-08', type: '经销', title: '退换货与滞销库存处理', trigger: '退换货只写“协商处理”，未区分质量原因、滞销和临近效期。', basis: '退换货条款 / 效期管理 / 费用承担', action: '分类约定退换条件、运费承担和时限。', kw: ['退换货', '滞销', '效期', '退货'] },
+      { code: 'D-09', type: '经销', title: '经销商合规与反商业贿赂', trigger: '未约定经销商不得行贿、不得以厂家名义宣传，也没有审计或终止权。', basis: '合规承诺 / 审计权 / 终止条款', action: '补合规承诺、违规终止权与赔偿责任。', kw: ['反商业贿赂', '合规', '审计', '廉洁'] },
+      { code: 'D-10', type: '经销', title: '经销终止后的过渡安排', trigger: '合同解除后未约定库存回购、医院客户交接和在途订单处理。', basis: '终止条款 / 交接清单 / 库存处理', action: '补交接期、库存回购方式和患者售后衔接。', kw: ['终止', '交接', '回购', '解除'] },
+      { code: 'P-01', type: '采购', title: '验收标准能被仓库执行', trigger: '只写“符合标准”，没有批号、随货资料或异议期。', basis: '技术要求 / 质量协议 / 验收单', action: '补充可核验指标和不合格处置路径。', kw: ['验收', '标准', '批号', '随货'] },
+      { code: 'P-02', type: '采购', title: '付款与验收证据绑定', trigger: '付款节点没有绑定验收单、发票和批次追溯文件。', basis: '付款条款 / 验收记录 / 发票要求', action: '将资料齐套设为结算前置条件。', kw: ['付款', '发票', '结算', '验收'] },
+      { code: 'P-03', type: '采购', title: '召回费用承担可执行', trigger: '质量责任只写“负责处理”，未写检测、退换、运输和通知费用。', basis: '质量责任 / 召回流程 / 费用条款', action: '拆分费用项并写明先行垫付与追偿。', kw: ['召回', '质量', '费用', '退换'] },
+      { code: 'P-04', type: '采购', title: '供应商主体与证照核验', trigger: '未附营业执照、生产或经营许可，证照有效期未覆盖合同期。', basis: '准入资料 / 许可证 / 注册证', action: '补证照附件并核验许可范围与期限。', kw: ['营业执照', '许可证', '注册证', '资质'] },
+      { code: 'P-05', type: '采购', title: '关键原材料变更通知', trigger: '供应商更换原材料、生产场地或工艺，未约定提前通知和重新验证。', basis: '变更管理 / 质量协议 / 验证条款', action: '补变更通知期限、验证确认和未通知的违约责任。', kw: ['变更', '原材料', '场地', '工艺'] },
+      { code: 'P-06', type: '采购', title: '交货周期与逾期违约', trigger: '未写明确交货时限、分批交付节点和逾期违约金或替代采购权。', basis: '交付条款 / 采购订单 / 违约条款', action: '写清交付节点、逾期计罚和解除条件。', kw: ['交货', '逾期', '分批', '交付'] },
+      { code: 'P-07', type: '采购', title: '质量保证期与不合格处置', trigger: '质保期起算点不清，或未约定退货、换货、降价、索赔的适用顺序。', basis: '质保条款 / 检验记录 / 不合格品处置', action: '明确质保起算与不合格处置流程。', kw: ['质保', '不合格', '退货', '换货'] },
+      { code: 'P-08', type: '采购', title: '价格有效期与调价机制', trigger: '合同价未写有效期，或供应商可单方调价而无提前通知。', basis: '报价单 / 价格条款 / 通知义务', action: '约定价格锁定周期、调价提前通知和书面确认。', kw: ['价格', '有效期', '调价', '报价'] },
+      { code: 'P-09', type: '采购', title: '图纸标签等资料权属', trigger: '定制模具、标签、图纸或随机文件的权属和使用范围不清。', basis: '图纸标签 / 知识产权条款 / 交付清单', action: '明确成果归属、使用许可和返还要求。', kw: ['知识产权', '图纸', '模具', '标签'] },
+      { code: 'S-01', type: '技术服务', title: '服务交付有验收节点', trigger: '技术服务按工时结算，但没有成果物、里程碑和验收人。', basis: '服务范围 / 交付物 / 验收记录', action: '用里程碑和成果物替代笼统的“完成服务”。', kw: ['技术服务', '验收', '成果', '里程碑'] },
+      { code: 'S-02', type: '技术服务', title: '设备现场安全责任分配', trigger: '服务人员进入生产或仓储场所，但没有写培训、违规和事故处理。', basis: '现场管理制度 / 安全培训 / 责任条款', action: '补入场要求、人员名单和事故报告时限。', kw: ['现场', '安全', '培训', '事故'] },
+      { code: 'S-03', type: '技术服务', title: '服务数据不得无边界留存', trigger: '服务过程中可能接触工艺、客户或设备数据，但保密条款没有删除或返还要求。', basis: '保密条款 / 数据清单 / 终止后义务', action: '列明数据类型、访问权限和终止后处理。', kw: ['数据', '保密', '删除', '返还'] },
+      { code: 'S-04', type: '技术服务', title: '服务人员资质与入场要求', trigger: '派往医院或生产现场的人员资质、培训记录和替换条件未写清。', basis: '人员名单 / 资质证明 / 入场培训', action: '约定人员资质、更换提前通知和培训要求。', kw: ['人员', '资质', '入场', '替换'] },
+      { code: 'S-05', type: '技术服务', title: '服务范围与工时计量规则', trigger: '按工时结算，但未写工时确认人、计费口径和差旅费用。', basis: '服务范围 / 工时单 / 差旅标准', action: '明确工时确认流程、计费边界和费用上限。', kw: ['工时', '差旅', '计费', '确认'] },
+      { code: 'S-06', type: '技术服务', title: '备件与耗材供应保障', trigger: '设备维修所需备件价格、供货时限和停产后供应年限没有约定。', basis: '备件清单 / 供货时限 / 停产安排', action: '补备件价目、响应时限和停产后的供应承诺。', kw: ['备件', '耗材', '供货', '停产'] },
+      { code: 'S-07', type: '技术服务', title: '响应时限与停机违约', trigger: '故障响应、到场和修复时限缺失，或没有停机超时的补救措施。', basis: '服务级别 / 报修记录 / 违约条款', action: '约定分级响应时限、超时扣费和替代方案。', kw: ['响应', '到场', '修复', '停机'] },
+      { code: 'S-08', type: '技术服务', title: '服务成果知识产权归属', trigger: '服务过程中形成的培训材料、调试文档、软件配置归属不明。', basis: '成果清单 / 知识产权条款 / 使用许可', action: '区分既有成果与新成果，写明授权范围。', kw: ['成果', '知识产权', '文档', '归属'] },
+      { code: 'S-09', type: '技术服务', title: '分包与转委托限制', trigger: '未禁止或限制供应商将安装、维修、培训转包给第三方。', basis: '服务主体 / 分包条款 / 保密义务', action: '约定转包须书面同意并承担连带责任。', kw: ['分包', '转包', '第三方', '书面同意'] },
+      { code: 'N-01', type: '保密', title: '保密信息定义有边界', trigger: '“一切信息均保密”但没有排除公开信息和合法已知信息。', basis: '保密定义 / 例外情形 / 证明责任', action: '补充排除项，降低后续举证争议。', kw: ['保密', '信息', '公开', '例外'] },
+      { code: 'N-02', type: '保密', title: '保密期限与信息类型匹配', trigger: '所有信息统一期限，未区分商业秘密、个人信息和一般资料。', basis: '信息分级 / 期限 / 终止后义务', action: '按信息类型设置期限，明确返还和销毁。', kw: ['期限', '保密', '返还', '销毁'] },
+      { code: 'N-03', type: '保密', title: '违约救济不只写赔偿', trigger: '泄密只约定赔偿，未写停止使用、返还销毁和协助取证。', basis: '违约责任 / 禁止令风险 / 证据留存', action: '补充行为救济和证据配合义务。', kw: ['违约', '赔偿', '销毁', '取证'] },
+      { code: 'N-04', type: '保密', title: '保密义务主体范围', trigger: '保密义务只约束签约主体，未覆盖关联方、员工和顾问。', basis: '保密主体 / 人员范围 / 连带责任', action: '将人员与关联方纳入，并约定连带责任。', kw: ['员工', '关联方', '顾问', '保密'] },
+      { code: 'N-05', type: '保密', title: '个人信息与患者数据保护', trigger: '合作涉及患者、客户或员工信息，但未写明处理目的、期限和删除义务。', basis: '数据清单 / 隐私政策 / 删除返还', action: '限定处理目的、最小必要和终止后删除。', kw: ['个人信息', '患者', '删除', '数据'] },
+      { code: 'N-06', type: '保密', title: '对外披露与公告限制', trigger: '未限制对方以合作名义发布宣传、案例或新闻稿。', basis: '宣传口径 / 披露例外 / 审批要求', action: '对外披露须书面同意，法定披露除外。', kw: ['宣传', '公告', '披露', '新闻稿'] },
+      { code: 'N-07', type: '保密', title: '竞业限制与挖角条款', trigger: '合作期内及期满后未约定挖角员工或同类产品合作限制。', basis: '竞业条款 / 期限范围 / 例外情形', action: '约定合理期限、地域和人才招聘限制。', kw: ['竞业', '挖角', '招聘', '同类'] },
+      { code: 'N-08', type: '保密', title: '返还销毁与书面确认', trigger: '合同终止只说“返还资料”，没有销毁期限和书面确认要求。', basis: '终止后义务 / 资料清单 / 确认函', action: '补返还或销毁期限、确认函和例外留存。', kw: ['返还', '销毁', '确认', '终止'] },
+      { code: 'N-09', type: '保密', title: '保密条款独立性', trigger: '合同解除或终止后保密条款是否继续有效没有写清。', basis: '存续条款 / 解除条款 / 违约责任', action: '明确保密、争议解决条款在终止后继续有效。', kw: ['独立', '存续', '终止', '解除'] }
     ];
     const supplierItems = [
-      ['医疗器械生产/经营资质有效', 10, true, '证照、许可范围、有效期', true], ['品牌或厂家授权链完整', 10, true, '授权书、区域和期限', true], ['质量追溯与召回响应机制', 10, true, '批次、召回联系人、时限', false], ['重大违法/失信/廉洁红线筛查', 10, true, '公开信息与承诺函', true], ['注册证或产品合规资料齐全', 7, false, '注册证、备案或合规说明', true], ['近两年履约与客诉记录', 6, false, '同类项目、客诉与处理', true], ['交付能力与备货计划', 6, false, '库存、产能、交付承诺', true], ['关键人员与服务能力', 5, false, '人员证书、服务方案', true], ['质量协议可签署', 6, false, '质量责任、变更和召回', false], ['发票及税务信息一致', 5, false, '开票信息、税务登记', true], ['价格与结算条件可核对', 6, false, '报价、付款、对账机制', true], ['数据和保密承诺可接受', 5, false, '数据范围、保密期限', true], ['反商业贿赂承诺与培训记录', 5, false, '承诺函、培训或制度', false], ['保险与事故处理能力', 4, false, '责任保险、应急联系人', true], ['合同签署和用印资料完整', 5, false, '主体、授权、印章样本', true], ['持续评价与退出机制可执行', 5, false, '年度评价、整改、退出', false]
+      ['医疗器械生产/经营资质有效', 10, true, '证照、许可范围、有效期', true], ['品牌或厂家授权链完整', 10, true, '授权书、区域和期限', true], ['质量追溯与召回响应机制', 10, true, '批次、召回联系人、时限', false], ['重大违法/失信/廉洁红线筛查', 10, true, '公开信息与承诺函', true], ['注册证或产品合规资料齐全', 7, false, '注册证、备案或合规说明', true], ['近两年履约与客诉记录', 6, false, '同类项目、客诉与处理', true], ['交付能力与备货计划', 6, false, '库存、产能、交付承诺', true], ['关键人员与服务能力', 5, false, '人员证书、服务方案', true], ['质量协议可签署', 4, false, '质量责任、变更和召回', false], ['发票及税务信息一致', 5, false, '开票信息、税务登记', true], ['价格与结算条件可核对', 6, false, '报价、付款、对账机制', true], ['数据和保密承诺可接受', 5, false, '数据范围、保密期限', true], ['反商业贿赂承诺与培训记录', 3, false, '承诺函、培训或制度', false], ['保险与事故处理能力', 4, false, '责任保险、应急联系人', true], ['合同签署和用印资料完整', 5, false, '主体、授权、印章样本', true], ['持续评价与退出机制可执行', 4, false, '年度评价、整改、退出', false]
     ];
     const pasteSamples = [
       '甲方授权乙方在华东区域经销可吸收外科缝线，授权有效期一年。产品价格可按集采政策调整，乙方配合质量召回，费用另行协商。乙方可自行开展学术推广活动。',
@@ -438,33 +480,41 @@
     const $ = (id) => document.getElementById(id);
     function showToast(text) { const t = $('toast'); t.textContent = text; t.classList.add('show'); window.clearTimeout(showToast.timer); showToast.timer = window.setTimeout(() => t.classList.remove('show'), 2200); }
     function renderContractList() { $('contractList').innerHTML = '<div class="list-head">合成合同样本 / 点击查看</div>' + contracts.map((c, i) => `<button class="list-item ${i === state.contract ? 'selected' : ''}" data-contract="${i}"><span class="status ${c.statusClass}">${c.status}</span><strong>${c.title}</strong><span class="sub">${c.id} · ${c.owner}</span></button>`).join(''); document.querySelectorAll('[data-contract]').forEach(btn => btn.addEventListener('click', () => { state.contract = Number(btn.dataset.contract); renderContractList(); renderContractDetail(); })); }
-    function renderContractDetail() { const c = contracts[state.contract]; $('contractDetail').innerHTML = `<div class="detail-head"><div><h2>${c.title}</h2><p>${c.id} · 责任条线：${c.owner} · 下一步：${c.next}</p></div><span class="status ${c.statusClass}">${c.status}</span></div><div class="panel soft-blue" style="padding:14px 16px"><strong style="font-size:12px">初审结论</strong><p style="margin:4px 0 0;font-size:12px">${c.summary}</p></div><div class="five-questions">${c.questions.map((q, i) => `<div class="question"><span class="qno">Q${i + 1}</span><strong>${q[0]}</strong><span>${q[1]}</span></div>`).join('')}</div><h3>风险发现与处置建议</h3>${c.findings.map((f, i) => `<div class="finding"><div class="finding-no">${i + 1}</div><div><strong>${f.title}</strong><p>${f.detail}</p></div><div class="finding-action"><span>建议动作</span><strong>${f.action}</strong></div></div>`).join('')}`; }
-    function renderRules() { const filter = $('ruleFilter').value; const shown = rules.filter(r => filter === 'all' || r.type === filter); $('ruleCount').textContent = `展示 ${shown.length} 条代表性规则 · 完整规则库口径 37 条`; $('ruleGrid').innerHTML = shown.map((r) => `<div class="rule ${rules.indexOf(r) === state.rule ? 'selected' : ''}" data-rule="${rules.indexOf(r)}"><div class="rule-top"><code>${r.code}</code><span class="status ${r.type === '经销' ? 'ok' : r.type === '采购' ? 'mid' : 'high'}">${r.type}</span></div><strong>${r.title}</strong><p>${r.trigger}</p></div>`).join(''); document.querySelectorAll('[data-rule]').forEach(el => el.addEventListener('click', () => { state.rule = Number(el.dataset.rule); renderRules(); renderRuleDetail(); })); }
+    function renderContractDetail() { const c = contracts[state.contract]; $('contractDetail').innerHTML = `<div class="detail-head"><div><h2>${c.title}</h2><p>${c.id} · 责任条线：${c.owner} · 下一步：${c.next}</p></div><span class="status ${c.statusClass}">${c.status}</span></div><div class="panel soft-blue" style="padding:14px 16px"><strong style="font-size:12px">初审结论</strong><p style="margin:4px 0 0;font-size:12px">${c.summary}</p></div><div class="five-questions">${c.questions.map((q, i) => `<div class="question"><span class="qno">Q${i + 1}</span><strong>${q[0]}</strong><span>${q[1]}</span></div>`).join('')}</div><h3>风险发现与处置建议</h3>${c.findings.map((f, i) => `<div class="finding"><div class="finding-no">${i + 1}</div><div><strong>${f.title}</strong><p>${f.detail}</p></div><div class="finding-action"><span>建议动作</span><strong>${f.action}</strong></div></div>`).join('')}<div id="commSlot" class="comm" style="display:none"></div>`; }
+    function renderRules() { const filter = $('ruleFilter').value; const kw = ($('ruleSearch').value || '').trim().toLowerCase(); const shown = rules.filter(r => (filter === 'all' || r.type === filter) && (!kw || (r.code + r.title + r.trigger + r.basis + r.action).toLowerCase().includes(kw))); $('ruleCount').textContent = `展示 ${shown.length} 条 / 共 37 条`; $('ruleGrid').innerHTML = shown.length ? shown.map((r) => { const i = rules.indexOf(r); return `<div class="rule ${i === state.rule ? 'selected' : ''}" data-rule="${i}"><div class="rule-top"><code>${r.code}</code><span class="status ${r.type === '经销' ? 'ok' : r.type === '采购' ? 'mid' : 'high'}">${r.type}</span></div><strong>${r.title}</strong><p>${r.trigger}</p></div>`; }).join('') : '<div class="small-note" style="padding:6px 2px">没有匹配的规则，换个关键词或切回全部类型。</div>'; document.querySelectorAll('[data-rule]').forEach(el => el.addEventListener('click', () => { state.rule = Number(el.dataset.rule); renderRules(); renderRuleDetail(); if (window.innerWidth <= 720) $('ruleDetail').scrollIntoView({ behavior: 'smooth', block: 'center' }); })); }
     function renderRuleDetail() { const r = rules[state.rule]; $('ruleDetail').innerHTML = `<div class="eyebrow">规则详情</div><h3 style="margin-top:8px">${r.code} · ${r.title}</h3><div class="key"><span>触发点</span><strong>${r.trigger}</strong></div><div class="key"><span>核对依据</span><strong>${r.basis}</strong></div><div class="key"><span>建议动作</span><strong>${r.action}</strong></div><p class="small-note" style="margin:14px 0 0">规则只把审查视线拉到正确位置；最终判断仍需回到合同原文、交易背景和授权边界。</p>`; }
     function renderSupplier() { $('supplierList').innerHTML = supplierItems.map((item, i) => `<label class="supplier-row"><input type="checkbox" data-supplier="${i}" ${item[4] ? 'checked' : ''}><span><strong>${i + 1}. ${item[0]}</strong><span>${item[2] ? '<b class="veto">一票否决项</b> · ' : ''}${item[3]}</span></span><b>${item[1]}分</b></label>`).join(''); document.querySelectorAll('[data-supplier]').forEach(el => el.addEventListener('change', updateSupplier)); updateSupplier(); }
     function updateSupplier() { let score = 0, passed = 0, veto = 0; document.querySelectorAll('[data-supplier]').forEach((el, i) => { if (el.checked) { score += supplierItems[i][1]; passed++; } if (el.checked && supplierItems[i][2] === false) { return; } if (!el.checked && supplierItems[i][2]) veto++; }); $('scoreValue').textContent = score; $('scoreBar').style.width = `${score}%`; $('passedCount').textContent = passed; $('vetoCount').textContent = veto; const box = $('decisionBox'); if (veto > 0) { box.className = 'decision warn'; box.textContent = `暂缓准入：${veto} 项一票否决资料未通过，先补齐材料并升级复核。`; } else if (score >= 80) { box.className = 'decision'; box.textContent = '建议进入条件准入复核：总分达到阈值，但仍需确认质量协议和合同版本。'; } else { box.className = 'decision warn'; box.textContent = '材料未齐：总分暂未达到条件准入参考线，建议列出缺口而不是直接否定供应商。'; } }
-    const ruleKeywords = {
-      'D-01': ['授权', '区域', '经销', '有效期'],
-      'D-02': ['调价', '价格', '集采', '生效'],
-      'D-03': ['推广', '宣传', '学术', '费用'],
-      'P-01': ['验收', '标准', '批号', '随货'],
-      'P-02': ['付款', '发票', '结算', '验收'],
-      'P-03': ['召回', '质量', '费用', '退换'],
-      'S-01': ['技术服务', '验收', '成果', '里程碑'],
-      'S-02': ['现场', '安全', '培训', '事故'],
-      'S-03': ['数据', '保密', '删除', '返还'],
-      'N-01': ['保密', '信息', '公开', '例外'],
-      'N-02': ['期限', '保密', '返还', '销毁'],
-      'N-03': ['违约', '赔偿', '销毁', '取证']
-    };
     function matchPaste() {
       const text = ($('pasteBox').value || '').replace(/\s+/g, '');
       if (!text) { $('matchCount').textContent = '请先粘贴一段合同文字'; $('matchResult').innerHTML = ''; return; }
-      const hits = rules.map(r => { const kws = ruleKeywords[r.code] || []; return { r, hit: kws.filter(k => text.includes(k)) }; })
+      const allHits = rules.map(r => { const kws = r.kw || []; return { r, hit: kws.filter(k => text.includes(k)) }; })
         .filter(x => x.hit.length)
-        .sort((a, b) => b.hit.length - a.hit.length);
-      $('matchCount').textContent = hits.length ? `命中 ${hits.length} 条规则 · 按命中关键词多少排序` : '没有命中：这段文字可能没写到这些高频漏项，也可能是规则口径的盲区';
+        .sort((a, b) => b.hit.length - a.hit.length || a.r.code.localeCompare(b.r.code));
+      let hits = allHits.filter(x => x.hit.length >= 2);
+      if (hits.length) {
+        $('matchCount').textContent = `命中 ${hits.length} 条规则，按命中关键词多少排序` + (allHits.length > hits.length ? `；另有 ${allHits.length - hits.length} 条只命中单个词，暂不列出` : '');
+      } else if (allHits.length) {
+        hits = allHits;
+        $('matchCount').textContent = `命中 ${allHits.length} 条规则（只命中单个关键词，供参考）`;
+      } else {
+        $('matchCount').textContent = '没有命中：这段文字可能没写到这些高频漏项，也可能是规则口径的盲区';
+      }
       $('matchResult').innerHTML = hits.map(({ r, hit }) => `<div class="panel soft-blue" style="padding:13px 15px"><div class="rule-top"><code>${r.code}</code><span class="status ${r.type === '经销' ? 'ok' : r.type === '采购' ? 'mid' : 'high'}">${r.type}</span></div><strong style="display:block;margin:6px 0 4px;font-size:13px">${r.title}</strong><p style="margin:0;font-size:12px;color:var(--muted)">命中关键词：${hit.join('、')} · 建议动作：${r.action}</p></div>`).join('');
+    }
+    function copyText(text, okMsg) {
+      const fallback = () => { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); showToast(okMsg); } catch (e) { showToast('复制失败，请手动选择文字'); } document.body.removeChild(ta); };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(fallback); } else { fallback(); }
+    }
+    function generateComm() {
+      const c = contracts[state.contract];
+      const slot = $('commSlot');
+      if (!slot) return;
+      slot.style.display = 'block';
+      slot.innerHTML = `<div class="comm-head"><strong>待沟通清单 · ${c.id}</strong><button class="btn" id="copyComm" type="button">复制清单</button></div><p class="small-note" style="margin:0">沟通对象：${c.owner}；下一站：${c.next}</p><ol>${c.findings.map(f => `<li><b>${f.title}</b><span>建议动作：${f.action}</span></li>`).join('')}</ol><p class="small-note" style="margin:10px 0 0">以上为初审沟通条目，最终意见以法务负责人和业务条线复核为准。</p>`;
+      const plain = `待沟通清单｜${c.title}（${c.id}）\n责任条线：${c.owner}\n下一站：${c.next}\n\n` + c.findings.map((f, i) => `${i + 1}. ${f.title}\n   建议动作：${f.action}`).join('\n') + '\n\n说明：以上为初审沟通条目，最终意见以法务负责人和业务条线复核为准。';
+      document.getElementById('copyComm').addEventListener('click', () => copyText(plain, '待沟通清单已复制'));
+      showToast('待沟通清单已生成，可复制发给业务');
     }
     $('matchRules').addEventListener('click', () => { matchPaste(); showToast('已按关键词匹配 · 结论仍需人工判断'); });
     $('clearPaste').addEventListener('click', () => { $('pasteBox').value = ''; $('matchResult').innerHTML = ''; $('matchCount').textContent = '还没匹配'; });
@@ -474,7 +524,9 @@
     viewBtns.forEach(btn => btn.addEventListener('click', () => { activateView(btn.dataset.viewTarget, true); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
     const initView = location.hash.slice(1);
     if (initView && document.querySelector(`.view[data-view="${initView}"]`)) activateView(initView, false);
-    $('generateReview').addEventListener('click', () => showToast('待沟通清单已生成：授权、召回、价格结算')); $('ruleFilter').addEventListener('change', renderRules);
+    $('generateReview').addEventListener('click', generateComm);
+    $('ruleFilter').addEventListener('change', renderRules);
+    $('ruleSearch').addEventListener('input', renderRules);
     renderContractList(); renderContractDetail(); renderRules(); renderRuleDetail(); renderSupplier();
   </script>
 </body>
